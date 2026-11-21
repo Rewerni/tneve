@@ -1,0 +1,25 @@
+{
+  "name": "tneve-motion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TNEVE — Commercial Discovery / Motion Master (Remotion)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:noaudio": "remotion render MOTION-NO-AUDIO out/TNEVE_MOTION_NO_AUDIO.mp4",
+    "render:master": "remotion render MASTER-PREVIEW out/TNEVE_MASTER_PREVIEW.mp4",
+    "render:all": "bash scripts/render_all.sh",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.2.8",
+    "@fontsource/poppins": "5.2.7",
+    "@remotion/cli": "4.0.545",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.12",
+    "typescript": "5.9.3"
+  }
+}

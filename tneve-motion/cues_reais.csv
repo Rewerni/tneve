@@ -1,0 +1,54 @@
+tipo,id,texto,inicio_s,fim_s,inicio_frame,fim_frame,timecode_inicio,fonte,confianca,nota
+frase,C01,Ainda decidindo o que fazer hoje?,0.08,1.83,2,55,00:00:00:02,derivado das palavras,,
+frase,C02,Que tal descobrir o que tá acontecendo perto de você?,2.32,4.95,70,148,00:00:02:10,derivado das palavras,,
+frase,C03,"No TNEVE, você encontra eventos,",5.36,7.82,161,235,00:00:05:11,derivado das palavras,,
+frase,C04,explora lugares,7.86,8.82,236,265,00:00:07:26,derivado das palavras,,
+frase,C05,e descobre novas experiências.,8.82,10.95,265,328,00:00:08:25,derivado das palavras,,
+frase,C06,Tudo pra facilitar seu próximo programa.,11.37,13.56,341,407,00:00:11:11,derivado das palavras,,
+frase,C07,Baixe o app e comece a explorar.,13.93,15.96,418,479,00:00:13:28,derivado das palavras,,
+frase,C08,TNEVE: Descubra sua próxima experiência.,16.48,19.36,494,581,00:00:16:14,derivado das palavras,,
+palavra,ainda,Ainda,0.08,0.36,2,11,00:00:00:02,whisper+energia,alta,"ataque real em 0,08 s (whisper 0,00)"
+palavra,decidindo,decidindo,0.36,0.9,11,27,00:00:00:11,whisper,média-alta,
+palavra,o_1,o,0.9,1.0,27,30,00:00:00:27,whisper,média,
+palavra,que_1,que,1.0,1.02,30,31,00:00:01:00,whisper,baixa,palavra átona muito curta
+palavra,fazer,fazer,1.02,1.28,31,38,00:00:01:01,whisper,média-alta,
+palavra,hoje,hoje?,1.28,1.83,38,55,00:00:01:08,whisper+energia,alta,"decay até 1,83 s"
+palavra,que_2,Que,2.32,2.4,70,72,00:00:02:10,energia,média,"whisper 2,24; ataque real 2,32"
+palavra,tal,tal,2.4,2.54,72,76,00:00:02:12,whisper,média,
+palavra,descobrir,descobrir,2.54,2.98,76,89,00:00:02:16,whisper,alta,
+palavra,o_2,o,2.98,3.18,89,95,00:00:02:29,whisper,média,
+palavra,que_3,que,3.18,3.26,95,98,00:00:03:05,whisper,média,
+palavra,ta,tá,3.26,3.4,98,102,00:00:03:08,whisper,média,whisper normalizou p/ 'está'; duração (140 ms) confirma 'tá'
+palavra,acontecendo,acontecendo,3.4,3.98,102,119,00:00:03:12,whisper,alta,
+palavra,perto,perto,3.98,4.3,119,129,00:00:03:29,whisper,alta,
+palavra,de,de,4.3,4.5,129,135,00:00:04:09,whisper,alta,
+palavra,voce_1,você?,4.5,4.95,135,148,00:00:04:15,whisper+energia,alta,"decay até 4,95 s"
+palavra,no,No,5.36,5.59,161,168,00:00:05:11,whisper+energia,alta,"ataque 5,36"
+palavra,tneve_1,"TNEVE,",5.59,6.22,168,187,00:00:05:18,whisper+energia,média-alta,"pronunciado 'Teneve'; oclusão do T em 5,59–5,65"
+palavra,voce_2,você,6.22,6.68,187,200,00:00:06:07,whisper,média,"whisper p=0,53"
+palavra,encontra,encontra,6.68,7.04,200,211,00:00:06:20,whisper,alta,
+palavra,eventos,"eventos,",7.04,7.82,211,235,00:00:07:01,whisper+energia,alta,"fricativa final até ~7,82"
+palavra,explora,explora,7.86,8.32,236,250,00:00:07:26,whisper+energia,alta,"oclusão do /p/ em 8,00–8,11"
+palavra,lugares,lugares,8.32,8.82,250,265,00:00:08:10,whisper,alta,
+palavra,e_1,e,8.82,9.02,265,271,00:00:08:25,whisper+energia,média,"pausa 9,00–9,06"
+palavra,descobre,descobre,9.04,9.58,271,287,00:00:09:01,whisper+energia,alta,
+palavra,novas,novas,9.58,10.06,287,302,00:00:09:17,whisper,alta,
+palavra,experiencias,experiências.,10.06,10.95,302,328,00:00:10:02,whisper+energia,alta,"cauda até 10,95"
+palavra,tudo,Tudo,11.37,11.52,341,346,00:00:11:11,energia,alta,"whisper 11,24; ataque real 11,37"
+palavra,pra,pra,11.52,11.8,346,354,00:00:11:16,whisper,média,whisper normalizou p/ 'para'
+palavra,facilitar,facilitar,11.8,12.22,354,367,00:00:11:24,whisper+energia,alta,
+palavra,seu,seu,12.25,12.54,368,376,00:00:12:08,energia,média,"whisper 12,36"
+palavra,proximo,próximo,12.54,12.84,376,385,00:00:12:16,whisper,alta,
+palavra,programa,programa.,12.84,13.56,385,407,00:00:12:25,whisper+energia,alta,"decay até 13,56"
+palavra,baixe,Baixe,13.93,14.28,418,428,00:00:13:28,whisper+energia,alta,"ataque 13,93"
+palavra,o_3,o,14.28,14.4,428,432,00:00:14:08,whisper,média,
+palavra,app,app,14.4,14.62,432,439,00:00:14:12,whisper,alta,
+palavra,e_2,e,14.62,14.82,439,445,00:00:14:19,whisper,média,
+palavra,comece,comece,14.82,15.32,445,460,00:00:14:25,whisper,alta,
+palavra,a,a,15.32,15.38,460,461,00:00:15:10,whisper,média,
+palavra,explorar,explorar.,15.38,15.96,461,479,00:00:15:11,whisper+energia,alta,
+palavra,tneve_2,TNEVE:,16.48,17.06,494,512,00:00:16:14,energia,alta,"whisper 16,36; ataque real 16,48"
+palavra,descubra,Descubra,17.34,17.85,520,536,00:00:17:10,whisper+energia,alta,
+palavra,sua,sua,17.85,18.1,536,543,00:00:17:26,whisper+energia,média,"whisper p=0,62"
+palavra,proxima,próxima,18.1,18.53,543,556,00:00:18:03,energia,média,"oclusão do /p/ 18,11–18,24"
+palavra,experiencia,experiência.,18.53,19.36,556,581,00:00:18:16,whisper+energia,alta,"fim da voz 19,36"

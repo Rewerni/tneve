@@ -1,0 +1,574 @@
+{
+ "meta": {
+  "fps": 30,
+  "audio_file": "public/audio/narracao.mp3",
+  "audio_duration_s": 19.566,
+  "duration_in_frames": 587,
+  "voice_first_onset_s": 0.08,
+  "voice_last_offset_s": 19.36,
+  "method": "faster-whisper small int8 (word timestamps) + verificação manual por envelope RMS/silencedetect"
+ },
+ "phrases": [
+  {
+   "id": "C01",
+   "text": "Ainda decidindo o que fazer hoje?",
+   "start_s": 0.08,
+   "end_s": 1.83,
+   "start_f": 2,
+   "end_f": 55
+  },
+  {
+   "id": "C02",
+   "text": "Que tal descobrir o que tá acontecendo perto de você?",
+   "start_s": 2.32,
+   "end_s": 4.95,
+   "start_f": 70,
+   "end_f": 148
+  },
+  {
+   "id": "C03",
+   "text": "No TNEVE, você encontra eventos,",
+   "start_s": 5.36,
+   "end_s": 7.82,
+   "start_f": 161,
+   "end_f": 235
+  },
+  {
+   "id": "C04",
+   "text": "explora lugares",
+   "start_s": 7.86,
+   "end_s": 8.82,
+   "start_f": 236,
+   "end_f": 265
+  },
+  {
+   "id": "C05",
+   "text": "e descobre novas experiências.",
+   "start_s": 8.82,
+   "end_s": 10.95,
+   "start_f": 265,
+   "end_f": 328
+  },
+  {
+   "id": "C06",
+   "text": "Tudo pra facilitar seu próximo programa.",
+   "start_s": 11.37,
+   "end_s": 13.56,
+   "start_f": 341,
+   "end_f": 407
+  },
+  {
+   "id": "C07",
+   "text": "Baixe o app e comece a explorar.",
+   "start_s": 13.93,
+   "end_s": 15.96,
+   "start_f": 418,
+   "end_f": 479
+  },
+  {
+   "id": "C08",
+   "text": "TNEVE: Descubra sua próxima experiência.",
+   "start_s": 16.48,
+   "end_s": 19.36,
+   "start_f": 494,
+   "end_f": 581
+  }
+ ],
+ "words": [
+  {
+   "id": "ainda",
+   "text": "Ainda",
+   "start_s": 0.08,
+   "end_s": 0.36,
+   "start_f": 2,
+   "end_f": 11,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": "ataque real em 0,08 s (whisper 0,00)"
+  },
+  {
+   "id": "decidindo",
+   "text": "decidindo",
+   "start_s": 0.36,
+   "end_s": 0.9,
+   "start_f": 11,
+   "end_f": 27,
+   "source": "whisper",
+   "confidence": "média-alta",
+   "note": ""
+  },
+  {
+   "id": "o_1",
+   "text": "o",
+   "start_s": 0.9,
+   "end_s": 1.0,
+   "start_f": 27,
+   "end_f": 30,
+   "source": "whisper",
+   "confidence": "média",
+   "note": ""
+  },
+  {
+   "id": "que_1",
+   "text": "que",
+   "start_s": 1.0,
+   "end_s": 1.02,
+   "start_f": 30,
+   "end_f": 31,
+   "source": "whisper",
+   "confidence": "baixa",
+   "note": "palavra átona muito curta"
+  },
+  {
+   "id": "fazer",
+   "text": "fazer",
+   "start_s": 1.02,
+   "end_s": 1.28,
+   "start_f": 31,
+   "end_f": 38,
+   "source": "whisper",
+   "confidence": "média-alta",
+   "note": ""
+  },
+  {
+   "id": "hoje",
+   "text": "hoje?",
+   "start_s": 1.28,
+   "end_s": 1.83,
+   "start_f": 38,
+   "end_f": 55,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": "decay até 1,83 s"
+  },
+  {
+   "id": "que_2",
+   "text": "Que",
+   "start_s": 2.32,
+   "end_s": 2.4,
+   "start_f": 70,
+   "end_f": 72,
+   "source": "energia",
+   "confidence": "média",
+   "note": "whisper 2,24; ataque real 2,32"
+  },
+  {
+   "id": "tal",
+   "text": "tal",
+   "start_s": 2.4,
+   "end_s": 2.54,
+   "start_f": 72,
+   "end_f": 76,
+   "source": "whisper",
+   "confidence": "média",
+   "note": ""
+  },
+  {
+   "id": "descobrir",
+   "text": "descobrir",
+   "start_s": 2.54,
+   "end_s": 2.98,
+   "start_f": 76,
+   "end_f": 89,
+   "source": "whisper",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "o_2",
+   "text": "o",
+   "start_s": 2.98,
+   "end_s": 3.18,
+   "start_f": 89,
+   "end_f": 95,
+   "source": "whisper",
+   "confidence": "média",
+   "note": ""
+  },
+  {
+   "id": "que_3",
+   "text": "que",
+   "start_s": 3.18,
+   "end_s": 3.26,
+   "start_f": 95,
+   "end_f": 98,
+   "source": "whisper",
+   "confidence": "média",
+   "note": ""
+  },
+  {
+   "id": "ta",
+   "text": "tá",
+   "start_s": 3.26,
+   "end_s": 3.4,
+   "start_f": 98,
+   "end_f": 102,
+   "source": "whisper",
+   "confidence": "média",
+   "note": "whisper normalizou p/ 'está'; duração (140 ms) confirma 'tá'"
+  },
+  {
+   "id": "acontecendo",
+   "text": "acontecendo",
+   "start_s": 3.4,
+   "end_s": 3.98,
+   "start_f": 102,
+   "end_f": 119,
+   "source": "whisper",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "perto",
+   "text": "perto",
+   "start_s": 3.98,
+   "end_s": 4.3,
+   "start_f": 119,
+   "end_f": 129,
+   "source": "whisper",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "de",
+   "text": "de",
+   "start_s": 4.3,
+   "end_s": 4.5,
+   "start_f": 129,
+   "end_f": 135,
+   "source": "whisper",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "voce_1",
+   "text": "você?",
+   "start_s": 4.5,
+   "end_s": 4.95,
+   "start_f": 135,
+   "end_f": 148,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": "decay até 4,95 s"
+  },
+  {
+   "id": "no",
+   "text": "No",
+   "start_s": 5.36,
+   "end_s": 5.59,
+   "start_f": 161,
+   "end_f": 168,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": "ataque 5,36"
+  },
+  {
+   "id": "tneve_1",
+   "text": "TNEVE,",
+   "start_s": 5.59,
+   "end_s": 6.22,
+   "start_f": 168,
+   "end_f": 187,
+   "source": "whisper+energia",
+   "confidence": "média-alta",
+   "note": "pronunciado 'Teneve'; oclusão do T em 5,59–5,65"
+  },
+  {
+   "id": "voce_2",
+   "text": "você",
+   "start_s": 6.22,
+   "end_s": 6.68,
+   "start_f": 187,
+   "end_f": 200,
+   "source": "whisper",
+   "confidence": "média",
+   "note": "whisper p=0,53"
+  },
+  {
+   "id": "encontra",
+   "text": "encontra",
+   "start_s": 6.68,
+   "end_s": 7.04,
+   "start_f": 200,
+   "end_f": 211,
+   "source": "whisper",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "eventos",
+   "text": "eventos,",
+   "start_s": 7.04,
+   "end_s": 7.82,
+   "start_f": 211,
+   "end_f": 235,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": "fricativa final até ~7,82"
+  },
+  {
+   "id": "explora",
+   "text": "explora",
+   "start_s": 7.86,
+   "end_s": 8.32,
+   "start_f": 236,
+   "end_f": 250,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": "oclusão do /p/ em 8,00–8,11"
+  },
+  {
+   "id": "lugares",
+   "text": "lugares",
+   "start_s": 8.32,
+   "end_s": 8.82,
+   "start_f": 250,
+   "end_f": 265,
+   "source": "whisper",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "e_1",
+   "text": "e",
+   "start_s": 8.82,
+   "end_s": 9.02,
+   "start_f": 265,
+   "end_f": 271,
+   "source": "whisper+energia",
+   "confidence": "média",
+   "note": "pausa 9,00–9,06"
+  },
+  {
+   "id": "descobre",
+   "text": "descobre",
+   "start_s": 9.04,
+   "end_s": 9.58,
+   "start_f": 271,
+   "end_f": 287,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "novas",
+   "text": "novas",
+   "start_s": 9.58,
+   "end_s": 10.06,
+   "start_f": 287,
+   "end_f": 302,
+   "source": "whisper",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "experiencias",
+   "text": "experiências.",
+   "start_s": 10.06,
+   "end_s": 10.95,
+   "start_f": 302,
+   "end_f": 328,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": "cauda até 10,95"
+  },
+  {
+   "id": "tudo",
+   "text": "Tudo",
+   "start_s": 11.37,
+   "end_s": 11.52,
+   "start_f": 341,
+   "end_f": 346,
+   "source": "energia",
+   "confidence": "alta",
+   "note": "whisper 11,24; ataque real 11,37"
+  },
+  {
+   "id": "pra",
+   "text": "pra",
+   "start_s": 11.52,
+   "end_s": 11.8,
+   "start_f": 346,
+   "end_f": 354,
+   "source": "whisper",
+   "confidence": "média",
+   "note": "whisper normalizou p/ 'para'"
+  },
+  {
+   "id": "facilitar",
+   "text": "facilitar",
+   "start_s": 11.8,
+   "end_s": 12.22,
+   "start_f": 354,
+   "end_f": 367,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "seu",
+   "text": "seu",
+   "start_s": 12.25,
+   "end_s": 12.54,
+   "start_f": 368,
+   "end_f": 376,
+   "source": "energia",
+   "confidence": "média",
+   "note": "whisper 12,36"
+  },
+  {
+   "id": "proximo",
+   "text": "próximo",
+   "start_s": 12.54,
+   "end_s": 12.84,
+   "start_f": 376,
+   "end_f": 385,
+   "source": "whisper",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "programa",
+   "text": "programa.",
+   "start_s": 12.84,
+   "end_s": 13.56,
+   "start_f": 385,
+   "end_f": 407,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": "decay até 13,56"
+  },
+  {
+   "id": "baixe",
+   "text": "Baixe",
+   "start_s": 13.93,
+   "end_s": 14.28,
+   "start_f": 418,
+   "end_f": 428,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": "ataque 13,93"
+  },
+  {
+   "id": "o_3",
+   "text": "o",
+   "start_s": 14.28,
+   "end_s": 14.4,
+   "start_f": 428,
+   "end_f": 432,
+   "source": "whisper",
+   "confidence": "média",
+   "note": ""
+  },
+  {
+   "id": "app",
+   "text": "app",
+   "start_s": 14.4,
+   "end_s": 14.62,
+   "start_f": 432,
+   "end_f": 439,
+   "source": "whisper",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "e_2",
+   "text": "e",
+   "start_s": 14.62,
+   "end_s": 14.82,
+   "start_f": 439,
+   "end_f": 445,
+   "source": "whisper",
+   "confidence": "média",
+   "note": ""
+  },
+  {
+   "id": "comece",
+   "text": "comece",
+   "start_s": 14.82,
+   "end_s": 15.32,
+   "start_f": 445,
+   "end_f": 460,
+   "source": "whisper",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "a",
+   "text": "a",
+   "start_s": 15.32,
+   "end_s": 15.38,
+   "start_f": 460,
+   "end_f": 461,
+   "source": "whisper",
+   "confidence": "média",
+   "note": ""
+  },
+  {
+   "id": "explorar",
+   "text": "explorar.",
+   "start_s": 15.38,
+   "end_s": 15.96,
+   "start_f": 461,
+   "end_f": 479,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "tneve_2",
+   "text": "TNEVE:",
+   "start_s": 16.48,
+   "end_s": 17.06,
+   "start_f": 494,
+   "end_f": 512,
+   "source": "energia",
+   "confidence": "alta",
+   "note": "whisper 16,36; ataque real 16,48"
+  },
+  {
+   "id": "descubra",
+   "text": "Descubra",
+   "start_s": 17.34,
+   "end_s": 17.85,
+   "start_f": 520,
+   "end_f": 536,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": ""
+  },
+  {
+   "id": "sua",
+   "text": "sua",
+   "start_s": 17.85,
+   "end_s": 18.1,
+   "start_f": 536,
+   "end_f": 543,
+   "source": "whisper+energia",
+   "confidence": "média",
+   "note": "whisper p=0,62"
+  },
+  {
+   "id": "proxima",
+   "text": "próxima",
+   "start_s": 18.1,
+   "end_s": 18.53,
+   "start_f": 543,
+   "end_f": 556,
+   "source": "energia",
+   "confidence": "média",
+   "note": "oclusão do /p/ 18,11–18,24"
+  },
+  {
+   "id": "experiencia",
+   "text": "experiência.",
+   "start_s": 18.53,
+   "end_s": 19.36,
+   "start_f": 556,
+   "end_f": 581,
+   "source": "whisper+energia",
+   "confidence": "alta",
+   "note": "fim da voz 19,36"
+  }
+ ]
+}

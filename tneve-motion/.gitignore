@@ -1,0 +1,5 @@
+node_modules/
+.remotion/
+*.log
+# ProRes alpha é grande demais para git — gerar localmente com scripts/render_all.sh
+# (o .mov ProRes alpha tem ~21 MB e é versionado)

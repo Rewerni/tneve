@@ -1,0 +1,39 @@
+import React from 'react';
+import {Composition, Sequence} from 'remotion';
+import {DEFAULT_SETTINGS} from './components/Settings';
+import {DURATION, FPS} from './data/cues';
+import {END_CARD_FROM, END_CARD_HOLD_FRAMES, SECTIONS} from './data/sections';
+import {Master, MasterProps} from './Master';
+import {H, W} from './theme/tokens';
+
+const base: MasterProps = {withAudio: false, ...DEFAULT_SETTINGS};
+
+/** Recorte de um trecho da mestre mantendo o tempo absoluto interno. */
+const Cut: React.FC<MasterProps & {from: number}> = ({from, ...props}) => (
+  <Sequence from={-from}>
+    <Master {...props} />
+  </Sequence>
+);
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    {/* Revisão: com a locução real */}
+    <Composition id="MASTER-PREVIEW" component={Master} durationInFrames={DURATION} fps={FPS} width={W} height={H} defaultProps={{...base, withAudio: true}} />
+    {/* Mesma timeline, sem áudio — para montar no CapCut */}
+    <Composition id="MOTION-NO-AUDIO" component={Master} durationInFrames={DURATION} fps={FPS} width={W} height={H} defaultProps={base} />
+    {/* Revisão técnica: safe areas do Reels + palavra ativa */}
+    <Composition id="GUIDES-PREVIEW" component={Master} durationInFrames={DURATION} fps={FPS} width={W} height={H} defaultProps={{...base, withAudio: true, guides: true}} />
+
+    {/* End card isolado (mesmo tempo da mestre) e versão com respiro extra (proposta, requer aprovação) */}
+    <Composition id="END-CARD" component={Cut} durationInFrames={DURATION - END_CARD_FROM} fps={FPS} width={W} height={H} defaultProps={{...base, from: END_CARD_FROM}} />
+    <Composition id="END-CARD-HOLD" component={Cut} durationInFrames={DURATION - END_CARD_FROM + END_CARD_HOLD_FRAMES} fps={FPS} width={W} height={H} defaultProps={{...base, from: END_CARD_FROM}} />
+
+    {SECTIONS.map((s) => (
+      <Composition key={s.id} id={s.id} component={Cut} durationInFrames={s.to - s.from} fps={FPS} width={W} height={H} defaultProps={{...base, from: s.from}} />
+    ))}
+
+    {/* Overlay com alpha (tipografia + papel recortado de C03–C05) para pôr sobre footage real */}
+    <Composition id="ALPHA-OVERLAY-C03-C05" component={Cut} durationInFrames={SECTIONS[4].to - SECTIONS[2].from + 6} fps={FPS} width={W} height={H}
+      defaultProps={{...base, overlay: true, labels: false, from: SECTIONS[2].from}} />
+  </>
+);
