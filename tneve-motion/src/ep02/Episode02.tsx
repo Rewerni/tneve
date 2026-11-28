@@ -310,15 +310,15 @@ const MarinaPhone: React.FC = () => {
 // ---------------------------------------------------------------------------
 // HUD: personagens, selos de perspectiva, conexão
 // ---------------------------------------------------------------------------
-const CHIP = {x: MARGIN_X, y: 262, h: 84, av: 64};
+export const CHIP = {x: MARGIN_X, y: 262, h: 84, av: 64};
 const chipAvatar = {x: CHIP.x + 10 + CHIP.av / 2, y: CHIP.y + CHIP.h / 2, size: CHIP.av};
 const HOOK = {y: 700, otavio: {x: 190, y: 700}, marina: {x: 340, y: 700}, plus: {x: 490, y: 700}, size: 200};
 const PORTRAIT = {otavio: {x: 320, y: 720, size: 380, rot: -4}, marina: {x: 720, y: 1230, size: 380, rot: 4}};
 
-type Box = {x: number; y: number; size: number; r: number; rot: number};
+export type Box = {x: number; y: number; size: number; r: number; rot: number};
 const mixBox = (t: number, a: Box, b: Box): Box => ({x: lerp(t, a.x, b.x), y: lerp(t, a.y, b.y), size: lerp(t, a.size, b.size), r: lerp(t, a.r, b.r), rot: lerp(t, a.rot, b.rot)});
 
-const Portrait: React.FC<{src: string; b: Box; opacity?: number; blur?: number; ring?: number; ringColor?: string}> = ({src, b, opacity = 1, blur = 0, ring = 6, ringColor = '#FFFFFF'}) => (
+export const Portrait: React.FC<{src: string; b: Box; opacity?: number; blur?: number; ring?: number; ringColor?: string}> = ({src, b, opacity = 1, blur = 0, ring = 6, ringColor = '#FFFFFF'}) => (
   <div style={{position: 'absolute', left: b.x - b.size / 2, top: b.y - b.size / 2, width: b.size, height: b.size, borderRadius: `${b.r}%`, overflow: 'hidden', opacity,
     transform: `rotate(${b.rot}deg)`, boxShadow: `0 0 0 ${ring}px ${ringColor}, 0 ${b.size * 0.08}px ${b.size * 0.2}px rgba(18,38,52,0.22)`, filter: blur ? `blur(${blur}px)` : undefined}}>
     <Img src={staticFile(src)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 38%', display: 'block'}} />
@@ -326,7 +326,7 @@ const Portrait: React.FC<{src: string; b: Box; opacity?: number; blur?: number; 
 );
 
 /** Selo editorial de perspectiva (fora do app — não é seletor de conta). */
-const ChipBody: React.FC<{name: string; role: string; accent: string; w: number; textAt: number; out?: number}> = ({name, role, accent, w, textAt, out}) => {
+export const ChipBody: React.FC<{name: string; role: string; accent: string; w: number; textAt: number; out?: number}> = ({name, role, accent, w, textAt, out}) => {
   const nameW = textWidth(name, `600 32px Poppins`, -0.6);
   const roleW = textWidth(`· ${role}`, `500 26px Inter`);
   const full = 10 + CHIP.av + 16 + nameW + 10 + roleW + 30;
@@ -341,7 +341,7 @@ const ChipBody: React.FC<{name: string; role: string; accent: string; w: number;
   );
 };
 
-const Label: React.FC<{x: number; y: number; align: 'left' | 'right'; name: string; role: string; accent: string; t: number}> = ({x, y, align, name, role, accent, t}) => (
+export const Label: React.FC<{x: number; y: number; align: 'left' | 'right'; name: string; role: string; accent: string; t: number}> = ({x, y, align, name, role, accent, t}) => (
   <div style={{position: 'absolute', top: y, ...(align === 'left' ? {left: x} : {right: W - x}), height: 64, padding: '0 26px', borderRadius: 32, background: 'rgba(255,255,255,0.96)',
     display: 'flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap', boxShadow: '0 12px 28px rgba(18,38,52,0.12)',
     opacity: Math.min(1, t * 2), transform: `translateY(${(1 - t) * 16}px) scale(${0.94 + 0.06 * t})`, transformOrigin: align === 'left' ? '0% 50%' : '100% 50%'}}>

@@ -8,7 +8,7 @@ Sequência mestre de motion design 9:16 (1080×1920, 30 fps), **sincronizada aos
 | Episódio | Composição | Arquivo | Documentação |
 |---|---|---|---|
 | **EP01: Estados de participação** (Tenho interesse · Vou · Não vou) | `EP01-PARTICIPACAO` (60 fps, 18,5 s, sem áudio) | `out/ep01/TNEVE_EP01_PARTICIPACAO_1080x1920_60fps.mp4` | `docs/ep01/EP01_DIRECAO.md` |
-| **EP02: Eventos privados e convites** (Otávio cria, Marina recebe e responde) | `EP02-EVENTO-PRIVADO` (60 fps, 32,4 s, sem áudio) | `out/ep02/TNEVE_EP02_EVENTO_PRIVADO_1080x1920_60fps.mp4` | `docs/ep02/EP02_DIRECAO.md` |
+| **EP02 v2: Eventos privados e convites** (Floating UI · Otávio cria, Marina recebe e responde) | `EP02-EVENTO-PRIVADO` (60 fps, 24,65 s, sem áudio) | `out/ep02/TNEVE_EP02_EVENTO_PRIVADO_v2_1080x1920_60fps.mp4` | `docs/ep02/EP02_DIRECAO_v2.md` (v1 arquivada: `EP02-V1-ARQUIVO`) |
 
 Renderizar o EP01:
 

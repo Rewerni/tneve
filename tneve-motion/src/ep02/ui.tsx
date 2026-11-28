@@ -52,7 +52,7 @@ export const MapPin: React.FC<{color: string; w: number; dot?: string}> = ({colo
 // ---------------------------------------------------------------------------
 // Mapa vetorial (estilo claro do mapa do app). Não é recorte de tile real.
 // ---------------------------------------------------------------------------
-const VIEW = {x: 155, y: 150};
+export const VIEW = {x: 155, y: 150};
 export const MAP_AREA = {y: 104, h: 496};
 const COAST: [number, number][] = [[560, -60], [540, 80], [505, 200], [500, 290], [540, 360], [615, 420], [640, 470], [590, 520], [500, 580], [455, 680], [430, 860]];
 const LAND = `M-80 -80 L${COAST.map(([x, y]) => `${x} ${y}`).join(' L')} L-80 860 Z`;
