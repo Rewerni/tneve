@@ -298,8 +298,8 @@ export const LaunchLP: React.FC<{guides: boolean}> = ({guides}) => {
             {/* foto original da seção "Comece pelo aplicativo" */}
             {sec >= T.toPhoto ? (
               <div style={{position: 'absolute', inset: 0, opacity: photoO * (1 - petrolFill)}}>
-                <Img src={staticFile('lp/closing.webp')} style={{position: 'absolute', left: '50%', top: '50%', width: Math.max(c2.w, c2.h * 0.75) * 1.22, height: Math.max(c2.h, c2.w / 0.75) * 1.22,
-                  objectFit: 'cover', objectPosition: '60% 62%', transform: `translate(-50%, -50%) rotate(${-c2.rot}deg) scale(${1.04 + 0.06 * cam4}) translate(${-14 * cam4}px, ${10 * cam4}px)`}} />
+                <Img src={staticFile('ep01/samba-casa-mare.jpg')} style={{position: 'absolute', left: '50%', top: '50%', width: Math.max(c2.w, c2.h * 0.75) * 1.22, height: Math.max(c2.h, c2.w / 0.75) * 1.22,
+                  objectFit: 'cover', objectPosition: '45% 50%', transform: `translate(-50%, -50%) rotate(${-c2.rot}deg) scale(${1.04 + 0.06 * cam4}) translate(${-14 * cam4}px, ${10 * cam4}px)`}} />
               </div>
             ) : null}
           </div>
