@@ -5,7 +5,7 @@ export type IconName =
   | 'eye' | 'eyeOff' | 'star' | 'check' | 'x' | 'users' | 'play' | 'flag' | 'info'
   | 'pin' | 'chevronRight' | 'chevronLeft' | 'search' | 'sliders'
   | 'calendar' | 'clock' | 'bell' | 'menu' | 'mail' | 'globe' | 'image' | 'arrowLeft' | 'arrowDown'
-  | 'plus' | 'minus' | 'target' | 'filter' | 'chevronDown';
+  | 'plus' | 'minus' | 'target' | 'filter' | 'chevronDown' | 'ticket' | 'tag' | 'arrowRight' | 'lock' | 'link';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   eye: (<><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" /><circle cx="12" cy="12" r="3" /></>),
@@ -35,6 +35,11 @@ const PATHS: Record<IconName, React.ReactNode> = {
   target: (<><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></>),
   filter: <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
+  ticket: (<><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></>),
+  tag: (<><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r="1" /></>),
+  arrowRight: (<><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>),
+  lock: (<><rect width="18" height="11" x="3" y="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>),
+  link: (<><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></>),
   sliders: (<><line x1="4" x2="4" y1="21" y2="14" /><line x1="4" x2="4" y1="10" y2="3" /><line x1="12" x2="12" y1="21" y2="12" /><line x1="12" x2="12" y1="8" y2="3" /><line x1="20" x2="20" y1="21" y2="16" /><line x1="20" x2="20" y1="12" y2="3" /><line x1="2" x2="6" y1="14" y2="14" /><line x1="10" x2="14" y1="8" y2="8" /><line x1="18" x2="22" y1="16" y2="16" /></>),
 };
 
