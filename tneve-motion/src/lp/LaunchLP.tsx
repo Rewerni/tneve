@@ -322,10 +322,10 @@ export const LaunchLP: React.FC<{guides: boolean}> = ({guides}) => {
         <Trama x={860} y={1500} size={900} color={K.ciano} o={0.16} reveal={pr(frame, fps, 15.8, 17.2, EASE.out)} rot={sec * 2} />
         {sec >= T.lockup - 0.05 ? (
           <>
-            <div style={{position: 'absolute', left: 0, width: 1080, top: 400, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 26,
-              opacity: Math.min(1, lock * 2), transform: `translateY(${(1 - lock) * 40}px) scale(${lerp(lock, 0.9, 1)})`}}>
-              <Img src={staticFile('lp/symbol.webp')} style={{height: 112}} />
-              <Img src={staticFile('lp/wordmark.webp')} style={{height: 112}} />
+            <div style={{position: 'absolute', left: 540 - 95, top: 372, width: 190, height: 190, borderRadius: '23.5%', overflow: 'hidden',
+              boxShadow: '0 24px 50px rgba(0,0,0,0.35), inset 0 0 0 2px rgba(255,255,255,0.14)',
+              opacity: Math.min(1, lock * 2), transform: `translateY(${(1 - lock) * 40}px) scale(${lerp(lock, 0.86, 1)}) rotate(${(1 - lock) * -4}deg)`}}>
+              <Img src={staticFile('brand/tneve-app-icon-azul.png')} style={{display: 'block', width: '100%', height: '100%'}} />
             </div>
             <div style={{position: 'absolute', left: 0, width: 1080, top: 590, display: 'flex', justifyContent: 'center'}}>
               <div style={{height: 64, padding: '0 30px 0 22px', borderRadius: 32, background: 'rgba(78,178,201,0.16)', display: 'flex', alignItems: 'center', gap: 12,
