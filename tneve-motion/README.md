@@ -4,6 +4,17 @@ Sequência mestre de motion design 9:16 (1080×1920, 30 fps), **sincronizada aos
 
 > **Status de mídia:** a narração, o logo oficial e o ícone do app foram usados. **Footage e capturas do app não foram fornecidas**: esses espaços aparecem como **PLACEHOLDER rotulado**. Não há UI, evento, oferta ou badge inventado. Para trocar pela mídia real, veja `src/data/media.ts`.
 
+## Campanhas de funcionalidade
+| Episódio | Composição | Arquivo | Documentação |
+|---|---|---|---|
+| **EP01: Estados de participação** (Tenho interesse · Vou · Não vou) | `EP01-PARTICIPACAO` (60 fps, 18,5 s, sem áudio) | `out/ep01/TNEVE_EP01_PARTICIPACAO_1080x1920_60fps.mp4` | `docs/ep01/EP01_DIRECAO.md` |
+
+Renderizar o EP01:
+
+```bash
+npx remotion render EP01-PARTICIPACAO out/ep01/TNEVE_EP01_PARTICIPACAO_1080x1920_60fps.mp4 --muted
+```
+
 ## Documentação
 | Arquivo | Conteúdo |
 |---|---|

@@ -41,5 +41,6 @@ export const BRAND = {
   logo: 'brand/tneve-logo-oficial.png', // 600×556, fundo transparente (fornecido)
   logoSplitY: 426 / 556, // linha transparente entre símbolo e wordmark (medida no PNG)
   appIcon: 'brand/tneve-app-icon.png', // 400×400 (fornecido)
+  appIconBlue: 'brand/tneve-app-icon-azul.png', // ícone azul oficial (1600² → 1024²), usado nas assinaturas das campanhas
   url: 'tneve.com.br', // do brand overview fornecido
 };

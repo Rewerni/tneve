@@ -5,6 +5,8 @@ import {DURATION, FPS} from './data/cues';
 import {END_CARD_FROM, END_CARD_HOLD_FRAMES, SECTIONS} from './data/sections';
 import {Master, MasterProps} from './Master';
 import {H, W} from './theme/tokens';
+import {Episode01} from './ep01/Episode01';
+import {DURATION_S as EP01_S, FPS as EP01_FPS} from './ep01/data';
 
 const base: MasterProps = {withAudio: false, ...DEFAULT_SETTINGS};
 
@@ -35,5 +37,10 @@ export const RemotionRoot: React.FC = () => (
     {/* Overlay com alpha (tipografia + papel recortado de C03–C05) para pôr sobre footage real */}
     <Composition id="ALPHA-OVERLAY-C03-C05" component={Cut} durationInFrames={SECTIONS[4].to - SECTIONS[2].from + 6} fps={FPS} width={W} height={H}
       defaultProps={{...base, overlay: true, labels: false, from: SECTIONS[2].from}} />
+
+    {/* ===== Campanhas de funcionalidade ===== */}
+    {/* EP01 — Estados de participação (sem áudio, 60 fps) */}
+    <Composition id="EP01-PARTICIPACAO" component={Episode01} durationInFrames={Math.round(EP01_S * EP01_FPS)} fps={EP01_FPS} width={W} height={H} defaultProps={{guides: false}} />
+    <Composition id="EP01-GUIDES" component={Episode01} durationInFrames={Math.round(EP01_S * EP01_FPS)} fps={EP01_FPS} width={W} height={H} defaultProps={{guides: true}} />
   </>
 );
