@@ -7,6 +7,8 @@ import {Master, MasterProps} from './Master';
 import {H, W} from './theme/tokens';
 import {Episode01} from './ep01/Episode01';
 import {DURATION_S as EP01_S, FPS as EP01_FPS} from './ep01/data';
+import {Episode02} from './ep02/Episode02';
+import {DURATION_S as EP02_S, FPS as EP02_FPS} from './ep02/data';
 
 const base: MasterProps = {withAudio: false, ...DEFAULT_SETTINGS};
 
@@ -41,6 +43,9 @@ export const RemotionRoot: React.FC = () => (
     {/* ===== Campanhas de funcionalidade ===== */}
     {/* EP01 — Estados de participação (sem áudio, 60 fps) */}
     <Composition id="EP01-PARTICIPACAO" component={Episode01} durationInFrames={Math.round(EP01_S * EP01_FPS)} fps={EP01_FPS} width={W} height={H} defaultProps={{guides: false}} />
+    {/* EP02 — Eventos privados e convites (sem áudio, 60 fps) */}
+    <Composition id="EP02-EVENTO-PRIVADO" component={Episode02} durationInFrames={Math.round(EP02_S * EP02_FPS)} fps={EP02_FPS} width={W} height={H} defaultProps={{guides: false}} />
+    <Composition id="EP02-GUIDES" component={Episode02} durationInFrames={Math.round(EP02_S * EP02_FPS)} fps={EP02_FPS} width={W} height={H} defaultProps={{guides: true}} />
     <Composition id="EP01-GUIDES" component={Episode01} durationInFrames={Math.round(EP01_S * EP01_FPS)} fps={EP01_FPS} width={W} height={H} defaultProps={{guides: true}} />
   </>
 );

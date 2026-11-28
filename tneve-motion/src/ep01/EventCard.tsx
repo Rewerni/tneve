@@ -1,12 +1,25 @@
-import React from 'react';
+import React, {createContext, useContext} from 'react';
 import {Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {AnimatedCounter, counterGlow} from '../campaign/Counter';
 import {Icon, IconName} from '../campaign/Icons';
 import {EASE, mixHex, pr, wobble} from '../campaign/motion';
 import {TONE} from '../campaign/palette';
 import {C} from '../theme/tokens';
-import {COUNTERS, EVENT, ROW_LIFTS, U} from './data';
-import {ParticipationButton} from './ParticipationButton';
+import {CounterChange} from '../campaign/Counter';
+import {COUNTERS, EVENT, ROW_LIFTS, STATE_CHANGES, U} from './data';
+import {ParticipationButton, StateChange} from './ParticipationButton';
+
+/** Configuração do card — permite reutilizar o mesmo componente em outros episódios. */
+export type CardCfg = {
+  event: {title: string; cover?: string; coverFocusY?: number; tag: string; start: string; end: string; venue: string;
+    venueInitial?: string; venueIcon?: 'pin'; address: string; creator: string; creatorPhoto?: string};
+  counters: Record<'vao' | 'interesse' | 'visto', {initial: number; changes: CounterChange[]}>;
+  rowLifts: [number, number][];
+  changes: StateChange[];
+  coverNode?: React.ReactNode; // capa gráfica (quando não há foto)
+};
+const DEFAULT_CFG: CardCfg = {event: EVENT, counters: COUNTERS, rowLifts: ROW_LIFTS, changes: STATE_CHANGES};
+const CardCtx = createContext<CardCfg>(DEFAULT_CFG);
 
 const p = (v: number) => v * U;
 export const CARD = {w: 374, h: 532, cover: 243, r: 18};
@@ -22,9 +35,10 @@ const Pill: React.FC<{x: number; w: number; text: string; fill: string; stroke: 
   </div>
 );
 
-const CounterGroup: React.FC<{x0: number; x1: number; icon: IconName; k: keyof typeof COUNTERS; label: string}> = ({x0, x1, icon, k, label}) => {
+const CounterGroup: React.FC<{x0: number; x1: number; icon: IconName; k: keyof CardCfg['counters']; label: string}> = ({x0, x1, icon, k, label}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const {counters: COUNTERS} = useContext(CardCtx);
   const g = counterGlow(frame / fps, COUNTERS[k].changes);
   return (
     <div style={{position: 'absolute', left: p(x0), width: p(x1 - x0), top: p(376), height: p(38), display: 'flex', alignItems: 'center', justifyContent: 'center', gap: p(6)}}>
@@ -36,10 +50,19 @@ const CounterGroup: React.FC<{x0: number; x1: number; icon: IconName; k: keyof t
 };
 
 /** Card de detalhes do evento, reconstruído em camadas independentes (a partir das capturas reais). */
-export const EventCard: React.FC = () => {
+export const EventCard: React.FC<{cfg?: CardCfg}> = ({cfg = DEFAULT_CFG}) => (
+  <CardCtx.Provider value={cfg}>
+    <EventCardInner />
+  </CardCtx.Provider>
+);
+
+const EventCardInner: React.FC = () => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const sec = frame / fps;
+  const cfg = useContext(CardCtx);
+  const EVENT = cfg.event;
+  const ROW_LIFTS = cfg.rowLifts;
 
   // linha de contadores emerge do card durante as mudanças
   let lift = 0;
@@ -47,21 +70,21 @@ export const EventCard: React.FC = () => {
 
   const zoom = 1.04 + 0.07 * Math.min(1, sec / 18);
   const coverImg = p(CARD.w);
-  const coverTop = -(coverImg - p(CARD.cover)) * EVENT.coverFocusY;
+  const coverTop = -(coverImg - p(CARD.cover)) * (EVENT.coverFocusY ?? 0.5);
 
   return (
     <div style={{position: 'absolute', inset: 0, borderRadius: p(CARD.r), background: '#FFFFFF', boxShadow: `inset 0 0 0 ${p(0.6)}px #E6ECF1`}}>
       {/* capa: foto oficial, recorte proporcional + slow zoom/parallax */}
       <div style={{position: 'absolute', left: 0, top: 0, width: p(CARD.w), height: p(CARD.cover), overflow: 'hidden', borderRadius: `${p(CARD.r)}px ${p(CARD.r)}px 0 0`}}>
-        <Img src={staticFile(EVENT.cover)} style={{position: 'absolute', left: 0, top: coverTop, width: coverImg, height: coverImg,
-          transformOrigin: '50% 62%', transform: `translate(${wobble(sec, 2, p(1.5), 0.5)}px, ${wobble(sec, 5, p(1), 0.5)}px) scale(${zoom})`}} />
+        {cfg.coverNode ?? (EVENT.cover ? <Img src={staticFile(EVENT.cover)} style={{position: 'absolute', left: 0, top: coverTop, width: coverImg, height: coverImg,
+          transformOrigin: '50% 62%', transform: `translate(${wobble(sec, 2, p(1.5), 0.5)}px, ${wobble(sec, 5, p(1), 0.5)}px) scale(${zoom})`}} /> : null)}
         <div style={{position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(10,16,22,0.18) 0%, rgba(10,16,22,0) 26%, rgba(10,16,22,0) 46%, rgba(10,16,22,0.68) 100%)'}} />
         <div style={{position: 'absolute', left: p(13), top: p(14), height: p(29), padding: `0 ${p(12)}px`, borderRadius: p(15), background: 'rgba(255,255,255,0.9)',
           display: 'flex', alignItems: 'center', fontFamily: 'Inter', fontWeight: 600, fontSize: p(12.5), letterSpacing: '0.06em', color: C.graphite}}>{EVENT.tag}</div>
         <div style={{position: 'absolute', left: p(14), right: p(14), bottom: p(16), fontFamily: 'Inter', fontWeight: 700, fontSize: p(22), lineHeight: 1.12,
           color: '#FFFFFF', letterSpacing: '-0.015em', textShadow: `0 ${p(1)}px ${p(8)}px rgba(0,0,0,0.25)`}}>{EVENT.title}</div>
       </div>
-      <ParticipationButton />
+      <ParticipationButton changes={cfg.changes} />
 
       {/* datas */}
       <div style={{position: 'absolute', left: p(22), top: p(281 - 9), display: 'flex', alignItems: 'center', gap: p(6)}}>
@@ -104,7 +127,8 @@ export const EventCard: React.FC = () => {
 
       {/* local */}
       <div style={{position: 'absolute', left: p(21.5), top: p(424.5), width: p(31), height: p(31), borderRadius: '50%', background: C.petrol, color: '#FFF',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Inter', fontWeight: 600, fontSize: p(14)}}>{EVENT.venueInitial}</div>
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Inter', fontWeight: 600, fontSize: p(14),
+        ...(EVENT.venueIcon === 'pin' ? {background: '#E8F1F5'} : {})}}>{EVENT.venueIcon === 'pin' ? <Icon name="pin" size={p(15)} color={C.petrol} stroke={2} /> : EVENT.venueInitial}</div>
       <div style={{position: 'absolute', left: p(61), top: p(422), fontFamily: 'Inter', fontWeight: 600, fontSize: p(17), color: '#1F3A4E'}}>{EVENT.venue}</div>
       <div style={{position: 'absolute', left: p(61), top: p(445), display: 'flex', alignItems: 'center', gap: p(5)}}>
         <Icon name="pin" size={p(13)} color={TONE.muted} stroke={2} />
@@ -115,7 +139,8 @@ export const EventCard: React.FC = () => {
 
       {/* criador */}
       <div style={{position: 'absolute', left: p(21.5), top: p(483.5), width: p(27), height: p(27), borderRadius: '50%', background: C.petrol, color: '#FFF',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Inter', fontWeight: 600, fontSize: p(12)}}>T</div>
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Inter', fontWeight: 600, fontSize: p(12), overflow: 'hidden'}}>
+        {EVENT.creatorPhoto ? <Img src={staticFile(EVENT.creatorPhoto)} style={{width: '100%', height: '100%', objectFit: 'cover', display: 'block'}} /> : EVENT.creator.charAt(0).toUpperCase()}</div>
       <div style={{position: 'absolute', left: p(57), top: p(487), fontFamily: 'Inter', fontSize: p(13), color: TONE.muted, whiteSpace: 'nowrap'}}>
         Criado por <span style={{fontWeight: 700, fontSize: p(16), color: C.graphite}}>{EVENT.creator}</span>
       </div>

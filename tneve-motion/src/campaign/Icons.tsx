@@ -3,7 +3,9 @@ import React from 'react';
 // Ícones de traço no estilo Lucide (ISC), o mesmo desenho usado na interface do TNEVE.
 export type IconName =
   | 'eye' | 'eyeOff' | 'star' | 'check' | 'x' | 'users' | 'play' | 'flag' | 'info'
-  | 'pin' | 'chevronRight' | 'chevronLeft' | 'search' | 'sliders';
+  | 'pin' | 'chevronRight' | 'chevronLeft' | 'search' | 'sliders'
+  | 'calendar' | 'clock' | 'bell' | 'menu' | 'mail' | 'globe' | 'image' | 'arrowLeft' | 'arrowDown'
+  | 'plus' | 'minus' | 'target' | 'filter' | 'chevronDown';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   eye: (<><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" /><circle cx="12" cy="12" r="3" /></>),
@@ -19,6 +21,20 @@ const PATHS: Record<IconName, React.ReactNode> = {
   chevronRight: <path d="m9 18 6-6-6-6" />,
   chevronLeft: <path d="m15 18-6-6 6-6" />,
   search: (<><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></>),
+  calendar: (<><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></>),
+  clock: (<><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></>),
+  bell: (<><path d="M10.27 21a2 2 0 0 0 3.46 0" /><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33" /></>),
+  menu: (<><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="18" y2="18" /></>),
+  mail: (<><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></>),
+  globe: (<><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></>),
+  image: (<><rect width="18" height="18" x="3" y="3" rx="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21" /></>),
+  arrowLeft: (<><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></>),
+  arrowDown: (<><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></>),
+  plus: (<><path d="M5 12h14" /><path d="M12 5v14" /></>),
+  minus: <path d="M5 12h14" />,
+  target: (<><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></>),
+  filter: <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />,
+  chevronDown: <path d="m6 9 6 6 6-6" />,
   sliders: (<><line x1="4" x2="4" y1="21" y2="14" /><line x1="4" x2="4" y1="10" y2="3" /><line x1="12" x2="12" y1="21" y2="12" /><line x1="12" x2="12" y1="8" y2="3" /><line x1="20" x2="20" y1="21" y2="16" /><line x1="20" x2="20" y1="12" y2="3" /><line x1="2" x2="6" y1="14" y2="14" /><line x1="10" x2="14" y1="8" y2="8" /><line x1="18" x2="22" y1="16" y2="16" /></>),
 };
 

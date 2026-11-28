@@ -12,12 +12,15 @@ export type SignatureProps = {
   ctaPre: string; // "Baixe o"
   ctaAccent: string; // "app."
   url?: string;
+  bigSize?: number; // tamanho da frase empilhada (px)
+  tempo?: number; // <1 acelera a assinatura
+  leadLater?: boolean; // palavras da direita chegam antes (evita cruzamento com 2 palavras longas)
 };
 
 const BIG = 150;
 const SMALL = 50;
-const ICON = 440; // ícone do app (quadrado, sem distorção)
-const ICON_TOP = 470;
+export const ICON = 440; // ícone do app (quadrado, sem distorção)
+export const ICON_TOP = 470;
 const ICON_R = 0.235; // cantos bem arredondados, proporção de ícone de app
 
 /**
@@ -25,16 +28,17 @@ const ICON_R = 0.235; // cantos bem arredondados, proporção de ícone de app
  * depois se recolhe numa linha sob o ÍCONE OFICIAL do app (cantos arredondados de ícone,
  * escala sempre uniforme), e o CTA fecha a peça.
  */
-export const Signature: React.FC<SignatureProps> = ({at, words, ctaPre, ctaAccent, url}) => {
+export const Signature: React.FC<SignatureProps> = ({at, words, ctaPre, ctaAccent, url, bigSize = BIG, tempo = 1, leadLater = false}) => {
+  const BIGS = bigSize;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const sec = frame / fps;
   if (sec < at - 0.1) return null;
 
-  const MORPH = at + 1.1;
+  const MORPH = at + 1.1 * tempo;
   const font = (px: number) => `700 ${px}px Poppins`;
-  const wBig = words.map((w) => textWidth(w.t, font(BIG), -BIG * 0.035));
-  const k = SMALL / BIG;
+  const wBig = words.map((w) => textWidth(w.t, font(BIGS), -BIGS * 0.035));
+  const k = SMALL / BIGS;
   const gap = SMALL * 0.3;
   const total = wBig.reduce((s, w) => s + w * k, 0) + gap * (words.length - 1);
   let cursor = (W - total) / 2;
@@ -45,11 +49,11 @@ export const Signature: React.FC<SignatureProps> = ({at, words, ctaPre, ctaAccen
   });
   const lineTop = ICON_TOP + ICON + 64;
 
-  const L0 = MORPH + 0.42; // o ícone nasce quando as palavras já liberaram o espaço
+  const L0 = MORPH + 0.42 * tempo; // o ícone nasce quando as palavras já liberaram o espaço
   const ic = sp(frame, fps, L0, SPRING.settle);
   const icOp = pr(frame, fps, L0, L0 + 0.22, EASE.out);
   const shine = pr(frame, fps, L0 + 0.35, L0 + 1.05, EASE.inOut);
-  const CTA = L0 + 0.62;
+  const CTA = L0 + 0.62 * tempo;
 
   return (
     <>
@@ -71,15 +75,16 @@ export const Signature: React.FC<SignatureProps> = ({at, words, ctaPre, ctaAccen
 
       {/* frase-assinatura: grande → linha sob a marca */}
       {words.map((w, i) => {
-        const m = pr(frame, fps, MORPH, MORPH + 0.72, EASE.inOut); // deslocamento
+        const lead = leadLater ? i * 0.1 : 0;
+        const m = pr(frame, fps, MORPH - lead * 0.5, MORPH + 0.72 - lead, EASE.inOut); // deslocamento
         const ms = pr(frame, fps, MORPH, MORPH + 0.46, EASE.out); // escala encolhe primeiro
         const x = lerp(m, MARGIN_X, targets[i]);
-        const y = lerp(m, 700 + i * BIG * 1.12, lineTop);
+        const y = lerp(m, 700 + i * BIGS * 1.12, lineTop);
         const s = lerp(ms, 1, k);
         return (
           <div key={i} style={{position: 'absolute', left: x, top: y, transform: `scale(${s})`, transformOrigin: '0 0',
-            fontFamily: FONT.display, fontSize: BIG, fontWeight: 700, lineHeight: 1, letterSpacing: '-0.035em', color: w.color ?? C.graphite, whiteSpace: 'nowrap'}}>
-            <KWord text={w.t} at={at + i * 0.24 * (1 - 0.12 * i)} tilt={5} />
+            fontFamily: FONT.display, fontSize: BIGS, fontWeight: 700, lineHeight: 1, letterSpacing: '-0.035em', color: w.color ?? C.graphite, whiteSpace: 'nowrap'}}>
+            <KWord text={w.t} at={at + i * 0.24 * (1 - 0.12 * i) * tempo} tilt={5} />
           </div>
         );
       })}
@@ -102,4 +107,4 @@ export const Signature: React.FC<SignatureProps> = ({at, words, ctaPre, ctaAccen
 };
 
 /** Momento em que a logomarca aparece (para sincronizar ondas/efeitos externos). */
-export const signatureLogoAt = (at: number) => at + 1.1 + 0.42;
+export const signatureLogoAt = (at: number, tempo = 1) => at + (1.1 + 0.42) * tempo;
