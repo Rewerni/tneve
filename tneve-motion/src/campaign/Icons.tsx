@@ -5,7 +5,7 @@ export type IconName =
   | 'eye' | 'eyeOff' | 'star' | 'check' | 'x' | 'users' | 'play' | 'flag' | 'info'
   | 'pin' | 'chevronRight' | 'chevronLeft' | 'search' | 'sliders'
   | 'calendar' | 'clock' | 'bell' | 'menu' | 'mail' | 'globe' | 'image' | 'arrowLeft' | 'arrowDown'
-  | 'plus' | 'minus' | 'target' | 'filter' | 'chevronDown' | 'ticket' | 'tag' | 'arrowRight' | 'lock' | 'link';
+  | 'plus' | 'minus' | 'target' | 'filter' | 'chevronDown' | 'ticket' | 'tag' | 'arrowRight' | 'lock' | 'link' | 'music' | 'utensils' | 'footprints' | 'ferris';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   eye: (<><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" /><circle cx="12" cy="12" r="3" /></>),
@@ -35,6 +35,10 @@ const PATHS: Record<IconName, React.ReactNode> = {
   target: (<><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></>),
   filter: <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
+  music: (<><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></>),
+  utensils: (<><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></>),
+  footprints: (<><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /><path d="M16 17h4" /><path d="M4 13h4" /></>),
+  ferris: (<><circle cx="12" cy="12" r="2" /><path d="M12 2v4" /><path d="m6.8 15-3.5 2" /><path d="m20.7 7-3.5 2" /><path d="M6.8 9 3.3 7" /><path d="m20.7 17-3.5-2" /><path d="m9 22 3-8 3 8" /><path d="M8 22h8" /><path d="M18 18.7a9 9 0 1 0-12 0" /></>),
   ticket: (<><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" /><path d="M13 5v2" /><path d="M13 17v2" /><path d="M13 11v2" /></>),
   tag: (<><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z" /><circle cx="7.5" cy="7.5" r="1" /></>),
   arrowRight: (<><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>),

@@ -1,0 +1,144 @@
+import {IconName} from '../campaign/Icons';
+
+// ============================================================================
+// TNEVE · Campanha para TVs de hotel (1920×1080, 30 fps, loop contínuo)
+// Tudo que é conteúdo, cor, tempo e enquadramento mora aqui.
+// ============================================================================
+export const HOTEL = {W: 1920, H: 1080, FPS: 30, SCENE_S: 6, TRANS_S: 0.8, SAFE: 80};
+
+export const COLOR = {
+  petrol: '#1C3E52',
+  ink2: '#3E5463',
+  muted: '#6B7F8C',
+  cyan: '#4EB2C9',
+  cyanV: '#28BCD3',
+  pink: '#E88AA6',
+  pinkV: '#F28296',
+  pinkText: '#E4527C', // rosa vivo com contraste para texto grande sobre o fundo quente
+  gold: '#EAC168',
+  yellow: '#FFC857',
+  blue: '#8BA9C4',
+  bg: '#F5F3EE',
+  off: '#F9FAFD',
+  white: '#FFFFFF',
+} as const;
+
+export const COPY = {
+  headline: ['Já sabe o que', 'vai fazer ', 'hoje?'] as const, // "hoje?" recebe o destaque
+  support: 'Descubra eventos, lugares e experiências perto de você.',
+  cta: 'Baixe o app!',
+  hint: 'Aponte a câmera do celular.',
+  site: 'tneve.com.br',
+};
+
+export const ASSETS = {
+  logo: 'brand/tneve-app-icon-azul.png', // ícone oficial (fornecido)
+  qr: 'hotel/qr.png', // QR oficial fornecido → https://tneve.com.br (decodificado e conferido)
+};
+
+// ---------------------------------------------------------------------------
+// Geometria da região direita (px da tela)
+// ---------------------------------------------------------------------------
+/** Moldura da foto: quadrilátero levemente inclinado com raios assimétricos. [x, y, raio] */
+export const FRAME: [number, number, number][] = [
+  [950, 176, 190], // superior esquerdo
+  [1806, 104, 70], // superior direito
+  [1814, 988, 210], // inferior direito
+  [944, 952, 60], // inferior esquerdo
+];
+export const FRAME_BOX = {x: 944, y: 104, w: 870, h: 884};
+
+// ---------------------------------------------------------------------------
+// Componentes flutuantes
+// ---------------------------------------------------------------------------
+export type Comp =
+  | {kind: 'pill'; x: number; y: number; rot: number; icon: IconName; tone: string; cat: string; title: string}
+  | {kind: 'ticket'; x: number; y: number; rot: number; icon: IconName; tone: string; cat: string; title: string}
+  | {kind: 'pin'; x: number; y: number; rot: number; tone: string; size: number}
+  | {kind: 'badge'; x: number; y: number; rot: number; icon: IconName; tone: string; size: number}
+  | {kind: 'rings'; x: number; y: number; rot: number; tone: string; size: number}
+  | {kind: 'speed'; x: number; y: number; rot: number; tone: string}
+  | {kind: 'eq'; x: number; y: number; rot: number; tone: string};
+
+export type Scene = {
+  id: string;
+  photo: string;
+  focus: string; // object-position
+  zoom?: number;
+  filter?: string; // ajuste discreto (fotos noturnas)
+  a: string; // forma circular de apoio
+  b: string; // bloco arredondado com pattern
+  pattern: string; // traço do pattern monocromático
+  origin: {x: number; y: number}; // de onde a nova foto é revelada
+  comps: Comp[];
+};
+
+export const SCENES: Scene[] = [
+  {
+    id: 'praia', photo: 'hotel/praia.jpg', focus: '64% 50%',
+    a: COLOR.cyanV, b: COLOR.yellow, pattern: COLOR.cyanV, origin: {x: 1650, y: 240},
+    comps: [
+      {kind: 'pill', x: 862, y: 742, rot: -3, icon: 'pin', tone: COLOR.cyanV, cat: 'LUGARES', title: 'Passeios na orla'},
+      {kind: 'pin', x: 1640, y: 140, rot: 6, tone: COLOR.yellow, size: 150},
+    ],
+  },
+  {
+    id: 'show', photo: 'hotel/show.jpg', focus: '50% 50%', filter: 'brightness(1.1) saturate(0.95)',
+    a: COLOR.pinkV, b: COLOR.yellow, pattern: COLOR.pinkV, origin: {x: 1060, y: 820},
+    comps: [
+      {kind: 'ticket', x: 870, y: 724, rot: -4, icon: 'ticket', tone: COLOR.pinkV, cat: 'EVENTOS', title: 'Shows e eventos'},
+      {kind: 'badge', x: 1652, y: 168, rot: 8, icon: 'music', tone: COLOR.yellow, size: 136},
+    ],
+  },
+  {
+    id: 'roda-dia', photo: 'hotel/roda-dia.jpg', focus: '40% 50%',
+    a: COLOR.yellow, b: COLOR.cyanV, pattern: COLOR.gold, origin: {x: 1300, y: 600},
+    comps: [
+      {kind: 'pill', x: 866, y: 780, rot: 3, icon: 'ferris', tone: COLOR.yellow, cat: 'LAZER', title: 'Passeios e lazer'},
+      {kind: 'rings', x: 1590, y: 120, rot: 0, tone: COLOR.pinkV, size: 230},
+    ],
+  },
+  {
+    id: 'restaurante', photo: 'hotel/restaurante.jpg', focus: '38% 50%', filter: 'brightness(1.12) contrast(1.02)',
+    a: COLOR.pinkV, b: COLOR.yellow, pattern: COLOR.pinkV, origin: {x: 1700, y: 900},
+    comps: [
+      {kind: 'pill', x: 870, y: 736, rot: -2, icon: 'utensils', tone: COLOR.yellow, cat: 'GASTRONOMIA', title: 'Onde comer?'},
+      {kind: 'pill', x: 1410, y: 150, rot: 4, icon: 'pin', tone: COLOR.pinkV, cat: 'LUGARES', title: 'Perto de você'},
+    ],
+  },
+  {
+    id: 'corrida', photo: 'hotel/corrida.jpg', focus: '50% 60%',
+    a: COLOR.cyanV, b: COLOR.pinkV, pattern: COLOR.cyanV, origin: {x: 1000, y: 300},
+    comps: [
+      {kind: 'pill', x: 866, y: 760, rot: -3, icon: 'footprints', tone: COLOR.cyanV, cat: 'ESPORTE', title: 'Corridas de rua'},
+      {kind: 'speed', x: 1560, y: 190, rot: -8, tone: COLOR.pinkV},
+    ],
+  },
+  {
+    id: 'pagode', photo: 'hotel/pagode.jpg', focus: '42% 50%', filter: 'brightness(1.08)',
+    a: COLOR.pinkV, b: COLOR.cyanV, pattern: COLOR.pinkV, origin: {x: 1750, y: 200},
+    comps: [
+      {kind: 'pill', x: 868, y: 748, rot: 2, icon: 'music', tone: COLOR.pinkV, cat: 'PAGODE', title: 'Música ao vivo'},
+      {kind: 'eq', x: 1640, y: 170, rot: 6, tone: COLOR.cyanV},
+    ],
+  },
+  {
+    id: 'roda-noite', photo: 'hotel/roda-noite.jpg', focus: '50% 42%', filter: 'brightness(1.16) contrast(1.04)',
+    a: COLOR.yellow, b: COLOR.pinkV, pattern: COLOR.gold, origin: {x: 1380, y: 520},
+    comps: [
+      {kind: 'pill', x: 870, y: 770, rot: 3, icon: 'ferris', tone: COLOR.yellow, cat: 'EXPLORE', title: 'Explore Maceió'},
+      {kind: 'pin', x: 1660, y: 150, rot: -6, tone: COLOR.pinkV, size: 140},
+    ],
+  },
+];
+
+export const TOTAL_S = SCENES.length * HOTEL.SCENE_S;
+
+// utilitário de cor (hex → hex)
+export const mixHex2 = (a: string, b: string, t: number) => {
+  const p = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a);
+  const B = p(b);
+  const k = Math.min(1, Math.max(0, t));
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join('');
+};

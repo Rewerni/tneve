@@ -11,6 +11,7 @@ import {Episode02} from './ep02/Episode02';
 import {DURATION_V2, EpisodeV2} from './ep02/EpisodeV2';
 import {LaunchLP, LP_DURATION} from './lp/LaunchLP';
 import {EP03_DURATION, Episode03} from './ep03/Episode03';
+import {HOTEL_FRAMES, HotelCampaign} from './hotel/HotelCampaign';
 import {DURATION_S as EP02_S, FPS as EP02_FPS} from './ep02/data';
 
 const base: MasterProps = {withAudio: false, ...DEFAULT_SETTINGS};
@@ -49,6 +50,8 @@ export const RemotionRoot: React.FC = () => (
     {/* EP02 — Eventos privados e convites (sem áudio, 60 fps) */}
     <Composition id="EP02-EVENTO-PRIVADO" component={EpisodeV2} durationInFrames={Math.round(DURATION_V2 * EP02_FPS)} fps={EP02_FPS} width={W} height={H} defaultProps={{guides: false}} />
     <Composition id="EP02-GUIDES" component={EpisodeV2} durationInFrames={Math.round(DURATION_V2 * EP02_FPS)} fps={EP02_FPS} width={W} height={H} defaultProps={{guides: true}} />
+    {/* TV de hotel — 1920×1080, 30 fps, loop contínuo */}
+    <Composition id="HOTEL-TV-LOOP" component={HotelCampaign} durationInFrames={HOTEL_FRAMES} fps={30} width={1920} height={1080} />
     {/* EP03 — Convite para evento público (sem áudio, 60 fps) */}
     <Composition id="EP03-CONVITE-PUBLICO" component={Episode03} durationInFrames={Math.round(EP03_DURATION * 60)} fps={60} width={W} height={H} defaultProps={{guides: false}} />
     <Composition id="EP03-GUIDES" component={Episode03} durationInFrames={Math.round(EP03_DURATION * 60)} fps={60} width={W} height={H} defaultProps={{guides: true}} />
