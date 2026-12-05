@@ -28,7 +28,8 @@ export const COPY = {
   support: 'Descubra eventos, lugares e experiências perto de você.',
   cta: 'Baixe o app!',
   hint: 'Aponte a câmera do celular.',
-  site: 'tneve.com.br',
+  site: 'tneve.app', // endereço exibido (o QR continua apontando para https://tneve.com.br)
+  instagram: '@tneve.app',
 };
 
 export const ASSETS = {
@@ -95,7 +96,7 @@ export const SCENES: Scene[] = [
     id: 'roda-dia', photo: 'hotel/roda-dia.jpg', focus: '36% 46%', drift: [8, 0],
     a: COLOR.yellow, b: COLOR.cyanV, pattern: COLOR.gold, origin: {x: 1300, y: 600},
     comps: [
-      {kind: 'pill', x: 866, y: 780, rot: 3, icon: 'ferris', tone: COLOR.yellow, cat: 'LAZER', title: 'Passeios e lazer'},
+      {kind: 'pill', x: 866, y: 780, rot: 3, icon: 'ferris', tone: COLOR.yellow, cat: 'EXPLORE MACEIÓ', title: 'Passeios e lazer'},
       {kind: 'rings', x: 1590, y: 120, rot: 0, tone: COLOR.pinkV, size: 230},
     ],
   },
@@ -127,7 +128,7 @@ export const SCENES: Scene[] = [
     id: 'roda-noite', photo: 'hotel/roda-noite.jpg', focus: '50% 44%', filter: 'brightness(1.18) contrast(1.04)', drift: [0, -6],
     a: COLOR.yellow, b: COLOR.pinkV, pattern: COLOR.gold, origin: {x: 1380, y: 520},
     comps: [
-      {kind: 'pill', x: 870, y: 770, rot: 3, icon: 'ferris', tone: COLOR.yellow, cat: 'EXPLORE', title: 'Explore Maceió'},
+      {kind: 'pill', x: 870, y: 770, rot: 3, icon: 'ferris', tone: COLOR.yellow, cat: 'LAZER', title: 'Novas experiências'},
       {kind: 'pin', x: 1660, y: 150, rot: -6, tone: COLOR.pinkV, size: 140},
     ],
   },

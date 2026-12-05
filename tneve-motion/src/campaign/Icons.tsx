@@ -5,7 +5,7 @@ export type IconName =
   | 'eye' | 'eyeOff' | 'star' | 'check' | 'x' | 'users' | 'play' | 'flag' | 'info'
   | 'pin' | 'chevronRight' | 'chevronLeft' | 'search' | 'sliders'
   | 'calendar' | 'clock' | 'bell' | 'menu' | 'mail' | 'globe' | 'image' | 'arrowLeft' | 'arrowDown'
-  | 'plus' | 'minus' | 'target' | 'filter' | 'chevronDown' | 'ticket' | 'tag' | 'arrowRight' | 'lock' | 'link' | 'music' | 'utensils' | 'footprints' | 'ferris';
+  | 'plus' | 'minus' | 'target' | 'filter' | 'chevronDown' | 'ticket' | 'tag' | 'arrowRight' | 'lock' | 'link' | 'music' | 'utensils' | 'footprints' | 'ferris' | 'instagram';
 
 const PATHS: Record<IconName, React.ReactNode> = {
   eye: (<><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0" /><circle cx="12" cy="12" r="3" /></>),
@@ -35,6 +35,7 @@ const PATHS: Record<IconName, React.ReactNode> = {
   target: (<><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" /></>),
   filter: <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
+  instagram: (<><rect width="20" height="20" x="2" y="2" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></>),
   music: (<><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></>),
   utensils: (<><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /><path d="M7 2v20" /><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" /></>),
   footprints: (<><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /><path d="M16 17h4" /><path d="M4 13h4" /></>),
