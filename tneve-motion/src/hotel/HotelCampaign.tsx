@@ -72,90 +72,68 @@ const Pattern: React.FC<{cx: number; cy: number; r: number; color: string; opaci
 // ---------------------------------------------------------------------------
 // Região esquerda — 100% estática
 // ---------------------------------------------------------------------------
-const AppleGlyph: React.FC<{size: number}> = ({size}) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="#FFFFFF" style={{display: 'block'}}>
-    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z" />
-  </svg>
-);
-const PlayGlyph: React.FC<{size: number}> = ({size}) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" style={{display: 'block'}}>
-    <path d="M4 2 L12 12 L4 22 Z" fill="#28BCD3" />
-    <path d="M4 2 L16.2 9.2 L12 12 Z" fill="#7BD88F" />
-    <path d="M4 22 L12 12 L16.2 14.8 Z" fill="#F28296" />
-    <path d="M16.2 9.2 L21 12 L16.2 14.8 L12 12 Z" fill="#FFC857" />
-  </svg>
-);
-const StoreBadge: React.FC<{kind: 'apple' | 'play'; w: number}> = ({kind, w}) => (
-  <div style={{width: w, height: 66, borderRadius: 18, background: COLOR.petrol, display: 'flex', alignItems: 'center', gap: 12, padding: '0 14px', boxSizing: 'border-box'}}>
-    {kind === 'apple' ? <AppleGlyph size={30} /> : <PlayGlyph size={30} />}
-    <div style={{lineHeight: 1, whiteSpace: 'nowrap'}}>
-      <div style={{fontFamily: 'Poppins', fontWeight: 500, fontSize: 14, color: 'rgba(255,255,255,0.78)', letterSpacing: '0.02em'}}>{kind === 'apple' ? 'Baixe na' : 'Disponível no'}</div>
-      <div style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 24, color: '#FFFFFF', marginTop: 4, letterSpacing: '-0.01em'}}>{kind === 'apple' ? 'App Store' : 'Google Play'}</div>
-    </div>
-  </div>
-);
-
 const FixedBrandPanel: React.FC = () => (
   <>
-    {/* logo: ícone oficial arredondado + nome em Poppins */}
-    <div style={{position: 'absolute', left: 80, top: 60, display: 'flex', alignItems: 'center', gap: 22}}>
-      <div style={{width: 92, height: 92, borderRadius: '23.5%', overflow: 'hidden', boxShadow: '0 6px 14px -8px rgba(28,62,82,0.4)'}}>
+    {/* logo oficial */}
+    <div style={{position: 'absolute', left: 80, top: 66, display: 'flex', alignItems: 'center', gap: 20}}>
+      <div style={{width: 84, height: 84, borderRadius: '23.5%', overflow: 'hidden', boxShadow: '0 4px 10px -6px rgba(28,62,82,0.35)'}}>
         <Img src={staticFile(ASSETS.logo)} style={{display: 'block', width: '100%', height: '100%'}} />
       </div>
-      <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 62, color: COLOR.petrol, letterSpacing: '-0.025em', lineHeight: 1}}>tneve</span>
+      <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 56, color: COLOR.petrol, letterSpacing: '-0.025em', lineHeight: 1}}>tneve</span>
     </div>
-    {/* headline: elemento tipográfico principal */}
-    <div style={{position: 'absolute', left: 74, top: 184, fontFamily: 'Poppins', fontWeight: 800, fontSize: HEAD, lineHeight: 1.02, letterSpacing: '-0.032em', wordSpacing: '0.04em', color: COLOR.petrol, whiteSpace: 'nowrap'}}>
+
+    {/* título */}
+    <div style={{position: 'absolute', left: 76, top: 206, fontFamily: 'Poppins', fontWeight: 600, fontSize: 106, lineHeight: 1.0, letterSpacing: '-0.042em',
+      color: COLOR.petrol, whiteSpace: 'nowrap'}}>
       <div>{COPY.headline[0]}</div>
-      <div>{COPY.headline[1]}<span style={{color: COLOR.pinkText}}>{COPY.headline[2]}</span></div>
+      <div>{COPY.headline[1]}<span style={{color: COLOR.pinkText, fontWeight: 700}}>{COPY.headline[2]}</span></div>
     </div>
-    <div style={{position: 'absolute', left: 80, top: 410, width: 780, fontFamily: 'Poppins', fontWeight: 500, fontSize: 43, lineHeight: 1.26, color: COLOR.ink2, letterSpacing: '-0.015em'}}>
-      Descubra <b style={{fontWeight: 700, color: COLOR.petrol}}>eventos, lugares</b><br /><b style={{fontWeight: 700, color: COLOR.petrol}}>e experiências</b> perto de você.
+
+    {/* subtítulo */}
+    <div style={{position: 'absolute', left: 80, top: 452, width: 700, fontFamily: 'Poppins', fontWeight: 400, fontSize: 37, lineHeight: 1.36, color: COLOR.ink2, letterSpacing: '-0.012em'}}>
+      Descubra <span style={{fontWeight: 500, color: COLOR.petrol}}>eventos, lugares e experiências</span> perto de você.
     </div>
+
     <QRCodeBlock />
   </>
 );
 
-const HEAD = 100;
-const QR = {x: 80, y: 548, img: 336, pad: 12, band: 64};
-const COLX = QR.x + QR.img + QR.pad * 2 + 40; // coluna ao lado do QR
+const QR = {x: 80, y: 600, img: 316, pad: 14, band: 56};
 const QRCodeBlock: React.FC = () => {
   const w = QR.img + QR.pad * 2;
-  const bottom = QR.y + QR.band + w;
+  const bottom = QR.y + QR.band + w; // 986
+  const cx = QR.x + w + 52; // coluna de texto ao lado do QR
   return (
     <>
-      <div style={{position: 'absolute', left: QR.x, top: QR.y, width: w, borderRadius: 34, overflow: 'hidden', background: COLOR.white,
-        boxShadow: '0 1px 2px rgba(28,62,82,0.06), 0 10px 24px -14px rgba(28,62,82,0.22)'}}>
+      {/* cartão do QR (arquivo oficial, fundo branco, margem preservada) */}
+      <div style={{position: 'absolute', left: QR.x, top: QR.y, width: w, borderRadius: 30, overflow: 'hidden', background: COLOR.white,
+        boxShadow: '0 1px 2px rgba(28,62,82,0.05), 0 14px 30px -20px rgba(28,62,82,0.28)'}}>
         <div style={{height: QR.band, background: COLOR.petrol, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontFamily: 'Poppins', fontWeight: 600, fontSize: 32, color: COLOR.white, letterSpacing: '-0.01em'}}>{COPY.cta}</div>
+          fontFamily: 'Poppins', fontWeight: 600, fontSize: 28, color: COLOR.white, letterSpacing: '-0.005em'}}>{COPY.cta}</div>
         <div style={{padding: QR.pad, background: COLOR.white}}>
           <Img src={staticFile(ASSETS.qr)} style={{display: 'block', width: QR.img, height: QR.img}} />
         </div>
       </div>
-      {/* instrução: seta e texto como um só bloco, alinhado ao topo do QR */}
-      <div style={{position: 'absolute', left: COLX, top: QR.y + 4, display: 'flex', alignItems: 'flex-start', gap: 18}}>
-        <div style={{width: 64, height: 64, flexShrink: 0, borderRadius: 32, background: COLOR.cyanV, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          boxShadow: '0 8px 16px -10px rgba(40,188,211,0.7)', marginTop: 2}}>
-          <Icon name="arrowLeft" size={34} color={COLOR.white} stroke={2.8} />
+
+      {/* instrução: botão circular com seta (aponta para o QR) e texto logo abaixo */}
+      <div style={{position: 'absolute', left: cx, top: QR.y + QR.band + 26}}>
+        <div style={{width: 76, height: 76, borderRadius: 38, background: COLOR.cyanV, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          boxShadow: '0 10px 20px -12px rgba(40,188,211,0.75)'}}>
+          <Icon name="arrowLeft" size={38} color={COLOR.white} stroke={2.6} />
         </div>
-        <div style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 40, lineHeight: 1.16, color: COLOR.petrol, letterSpacing: '-0.02em'}}>
-          Aponte a<br />câmera do<br />celular.
+        <div style={{marginTop: 26, fontFamily: 'Poppins', fontWeight: 500, fontSize: 38, lineHeight: 1.22, color: COLOR.petrol, letterSpacing: '-0.018em', whiteSpace: 'nowrap'}}>
+          Aponte a câmera<br />do <span style={{color: COLOR.cyanText}}>celular.</span>
         </div>
       </div>
-      {/* lojas */}
-      <div style={{position: 'absolute', left: COLX, top: bottom - 66 - 72 - 18 - 66, display: 'flex', gap: 12}}>
-        <StoreBadge kind="apple" w={172} />
-        <StoreBadge kind="play" w={188} />
-      </div>
-      {/* site + Instagram */}
-      <div style={{position: 'absolute', left: COLX, top: bottom - 66 - 72, height: 66, padding: '0 28px 0 18px', borderRadius: 33, background: '#E6F6F9',
-        boxShadow: 'inset 0 0 0 2px rgba(40,188,211,0.28)', display: 'flex', alignItems: 'center', gap: 12}}>
-        <Icon name="globe" size={30} color={COLOR.petrol} stroke={2.1} />
-        <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 34, color: COLOR.petrol, letterSpacing: '-0.015em'}}>{COPY.site}</span>
-      </div>
-      <div style={{position: 'absolute', left: COLX + 4, top: bottom - 52, height: 52, display: 'flex', alignItems: 'center', gap: 12}}>
-        <Icon name="instagram" size={32} color={COLOR.pinkText} stroke={2.1} />
-        <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 32, color: COLOR.petrol, letterSpacing: '-0.015em'}}>{COPY.instagram}</span>
+
+      {/* rodapé discreto: site e Instagram */}
+      <div style={{position: 'absolute', left: cx, top: bottom - 96, fontFamily: 'Poppins', fontWeight: 500, fontSize: 29, color: COLOR.petrol, letterSpacing: '-0.01em', lineHeight: 1}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 40}}>
+          <Icon name="globe" size={27} color={COLOR.muted} stroke={2} />{COPY.site}
+        </div>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 40, marginTop: 14}}>
+          <Icon name="instagram" size={27} color={COLOR.muted} stroke={2} />{COPY.instagram}
+        </div>
       </div>
     </>
   );

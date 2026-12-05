@@ -14,7 +14,8 @@ export const COLOR = {
   cyanV: '#28BCD3',
   pink: '#E88AA6',
   pinkV: '#F28296',
-  pinkText: '#E4527C', // rosa vivo com contraste para texto grande sobre o fundo quente
+  pinkText: '#E4527C',
+  cyanText: '#1D9AB3', // ciano legível sobre o fundo claro // rosa vivo com contraste para texto grande sobre o fundo quente
   gold: '#EAC168',
   yellow: '#FFC857',
   blue: '#8BA9C4',
