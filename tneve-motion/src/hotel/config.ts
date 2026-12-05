@@ -63,8 +63,9 @@ export type Comp =
 export type Scene = {
   id: string;
   photo: string;
-  focus: string; // object-position
-  zoom?: number;
+  focus: string; // object-position (enquadramento individual)
+  zoom?: number; // escala base
+  drift?: [number, number]; // deriva (px) durante o zoom 100→104%
   filter?: string; // ajuste discreto (fotos noturnas)
   a: string; // forma circular de apoio
   b: string; // bloco arredondado com pattern
@@ -75,7 +76,7 @@ export type Scene = {
 
 export const SCENES: Scene[] = [
   {
-    id: 'praia', photo: 'hotel/praia.jpg', focus: '64% 50%',
+    id: 'praia', photo: 'hotel/praia.jpg', focus: '66% 52%', drift: [-10, 0],
     a: COLOR.cyanV, b: COLOR.yellow, pattern: COLOR.cyanV, origin: {x: 1650, y: 240},
     comps: [
       {kind: 'pill', x: 862, y: 742, rot: -3, icon: 'pin', tone: COLOR.cyanV, cat: 'LUGARES', title: 'Passeios na orla'},
@@ -83,7 +84,7 @@ export const SCENES: Scene[] = [
     ],
   },
   {
-    id: 'show', photo: 'hotel/show.jpg', focus: '50% 50%', filter: 'brightness(1.1) saturate(0.95)',
+    id: 'show', photo: 'hotel/show.jpg', focus: '52% 58%', filter: 'brightness(1.12) saturate(0.95)', drift: [0, -8],
     a: COLOR.pinkV, b: COLOR.yellow, pattern: COLOR.pinkV, origin: {x: 1060, y: 820},
     comps: [
       {kind: 'ticket', x: 870, y: 724, rot: -4, icon: 'ticket', tone: COLOR.pinkV, cat: 'EVENTOS', title: 'Shows e eventos'},
@@ -91,7 +92,7 @@ export const SCENES: Scene[] = [
     ],
   },
   {
-    id: 'roda-dia', photo: 'hotel/roda-dia.jpg', focus: '40% 50%',
+    id: 'roda-dia', photo: 'hotel/roda-dia.jpg', focus: '36% 46%', drift: [8, 0],
     a: COLOR.yellow, b: COLOR.cyanV, pattern: COLOR.gold, origin: {x: 1300, y: 600},
     comps: [
       {kind: 'pill', x: 866, y: 780, rot: 3, icon: 'ferris', tone: COLOR.yellow, cat: 'LAZER', title: 'Passeios e lazer'},
@@ -99,15 +100,15 @@ export const SCENES: Scene[] = [
     ],
   },
   {
-    id: 'restaurante', photo: 'hotel/restaurante.jpg', focus: '38% 50%', filter: 'brightness(1.12) contrast(1.02)',
+    id: 'restaurante', photo: 'hotel/restaurante.jpg', focus: '62% 50%', filter: 'brightness(1.14) contrast(1.02)', drift: [-8, 0],
     a: COLOR.pinkV, b: COLOR.yellow, pattern: COLOR.pinkV, origin: {x: 1700, y: 900},
     comps: [
-      {kind: 'pill', x: 870, y: 736, rot: -2, icon: 'utensils', tone: COLOR.yellow, cat: 'GASTRONOMIA', title: 'Onde comer?'},
-      {kind: 'pill', x: 1410, y: 150, rot: 4, icon: 'pin', tone: COLOR.pinkV, cat: 'LUGARES', title: 'Perto de você'},
+      {kind: 'pill', x: 870, y: 736, rot: -2, icon: 'utensils', tone: COLOR.yellow, cat: 'GASTRONOMIA', title: 'Bares e restaurantes'},
+      {kind: 'pin', x: 1650, y: 140, rot: 5, tone: COLOR.pinkV, size: 140},
     ],
   },
   {
-    id: 'corrida', photo: 'hotel/corrida.jpg', focus: '50% 60%',
+    id: 'corrida', photo: 'hotel/corrida.jpg', focus: '52% 66%', drift: [-8, 0],
     a: COLOR.cyanV, b: COLOR.pinkV, pattern: COLOR.cyanV, origin: {x: 1000, y: 300},
     comps: [
       {kind: 'pill', x: 866, y: 760, rot: -3, icon: 'footprints', tone: COLOR.cyanV, cat: 'ESPORTE', title: 'Corridas de rua'},
@@ -115,7 +116,7 @@ export const SCENES: Scene[] = [
     ],
   },
   {
-    id: 'pagode', photo: 'hotel/pagode.jpg', focus: '42% 50%', filter: 'brightness(1.08)',
+    id: 'pagode', photo: 'hotel/pagode.jpg', focus: '40% 55%', filter: 'brightness(1.1)', drift: [6, 0],
     a: COLOR.pinkV, b: COLOR.cyanV, pattern: COLOR.pinkV, origin: {x: 1750, y: 200},
     comps: [
       {kind: 'pill', x: 868, y: 748, rot: 2, icon: 'music', tone: COLOR.pinkV, cat: 'PAGODE', title: 'Música ao vivo'},
@@ -123,7 +124,7 @@ export const SCENES: Scene[] = [
     ],
   },
   {
-    id: 'roda-noite', photo: 'hotel/roda-noite.jpg', focus: '50% 42%', filter: 'brightness(1.16) contrast(1.04)',
+    id: 'roda-noite', photo: 'hotel/roda-noite.jpg', focus: '50% 44%', filter: 'brightness(1.18) contrast(1.04)', drift: [0, -6],
     a: COLOR.yellow, b: COLOR.pinkV, pattern: COLOR.gold, origin: {x: 1380, y: 520},
     comps: [
       {kind: 'pill', x: 870, y: 770, rot: 3, icon: 'ferris', tone: COLOR.yellow, cat: 'EXPLORE', title: 'Explore Maceió'},

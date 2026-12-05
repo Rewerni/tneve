@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Easing, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Icon} from '../campaign/Icons';
 import {EASE, lerp, pr, sp, SPRING} from '../campaign/motion';
 import {FontGate} from '../components/FontGate';
@@ -8,7 +8,7 @@ import {ASSETS, COLOR, Comp, COPY, FRAME, FRAME_BOX, HOTEL, mixHex2, Scene, SCEN
 const D = HOTEL.SCENE_S;
 const TR = HOTEL.TRANS_S;
 const N = SCENES.length;
-const SHADOW = (k = 1) => `0 ${26 * k}px ${54 * k}px -${18 * k}px rgba(28,62,82,${0.34 * k}), 0 ${4 * k}px ${12 * k}px rgba(28,62,82,${0.08 * k})`;
+const SHADOW = (k = 1) => `0 ${20 * k}px ${40 * k}px -${16 * k}px rgba(28,62,82,${0.24 * k}), 0 ${2 * k}px ${6 * k}px rgba(28,62,82,${0.06 * k})`;
 
 // ---------------------------------------------------------------------------
 // Geometria
@@ -75,29 +75,30 @@ const Pattern: React.FC<{cx: number; cy: number; r: number; color: string; opaci
 const FixedBrandPanel: React.FC = () => (
   <>
     {/* logo: ícone oficial arredondado + nome em Poppins */}
-    <div style={{position: 'absolute', left: 80, top: 64, display: 'flex', alignItems: 'center', gap: 22}}>
-      <div style={{width: 88, height: 88, borderRadius: '23.5%', overflow: 'hidden', boxShadow: '0 10px 24px -10px rgba(28,62,82,0.45)'}}>
+    <div style={{position: 'absolute', left: 80, top: 58, display: 'flex', alignItems: 'center', gap: 24}}>
+      <div style={{width: 100, height: 100, borderRadius: '23.5%', overflow: 'hidden', boxShadow: '0 6px 14px -8px rgba(28,62,82,0.4)'}}>
         <Img src={staticFile(ASSETS.logo)} style={{display: 'block', width: '100%', height: '100%'}} />
       </div>
-      <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 58, color: COLOR.petrol, letterSpacing: '-0.025em', lineHeight: 1}}>tneve</span>
+      <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 66, color: COLOR.petrol, letterSpacing: '-0.025em', lineHeight: 1}}>tneve</span>
     </div>
-    <div style={{position: 'absolute', left: 76, top: 212, fontFamily: 'Poppins', fontWeight: 600, fontSize: 100, lineHeight: 1.02, letterSpacing: '-0.04em', color: COLOR.petrol, whiteSpace: 'nowrap'}}>
+    <div style={{position: 'absolute', left: 76, top: 200, fontFamily: 'Poppins', fontWeight: 600, fontSize: 100, lineHeight: 1.02, letterSpacing: '-0.04em', color: COLOR.petrol, whiteSpace: 'nowrap'}}>
       <div>{COPY.headline[0]}</div>
       <div>{COPY.headline[1]}<span style={{color: COLOR.pinkText}}>{COPY.headline[2]}</span></div>
     </div>
-    <div style={{position: 'absolute', left: 80, top: 446, width: 640, fontFamily: 'Poppins', fontWeight: 400, fontSize: 30, lineHeight: 1.42, color: COLOR.ink2}}>
+    <div style={{position: 'absolute', left: 80, top: 424, width: 760, fontFamily: 'Poppins', fontWeight: 400, fontSize: 40, lineHeight: 1.32, color: COLOR.ink2, letterSpacing: '-0.01em'}}>
       Descubra eventos, lugares e<br />experiências perto de você.
     </div>
     <QRCodeBlock />
   </>
 );
 
-const QR = {x: 80, y: 566, img: 344, pad: 12, band: 64};
+const QR = {x: 80, y: 574, img: 344, pad: 12, band: 64};
 const QRCodeBlock: React.FC = () => {
   const w = QR.img + QR.pad * 2;
   return (
     <>
-      <div style={{position: 'absolute', left: QR.x, top: QR.y, width: w, borderRadius: 34, overflow: 'hidden', background: COLOR.white, boxShadow: SHADOW(0.8)}}>
+      <div style={{position: 'absolute', left: QR.x, top: QR.y, width: w, borderRadius: 34, overflow: 'hidden', background: COLOR.white,
+        boxShadow: '0 1px 2px rgba(28,62,82,0.06), 0 10px 24px -14px rgba(28,62,82,0.22)'}}>
         <div style={{height: QR.band, background: COLOR.petrol, display: 'flex', alignItems: 'center', justifyContent: 'center',
           fontFamily: 'Poppins', fontWeight: 600, fontSize: 31, color: COLOR.white, letterSpacing: '-0.01em'}}>{COPY.cta}</div>
         <div style={{padding: QR.pad, background: COLOR.white}}>
@@ -105,16 +106,16 @@ const QRCodeBlock: React.FC = () => {
         </div>
       </div>
       {/* instrução + site */}
-      <div style={{position: 'absolute', left: QR.x + w + 44, top: QR.y + 96}}>
-        <div style={{width: 80, height: 80, borderRadius: 40, background: COLOR.cyanV, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          boxShadow: '0 14px 26px -12px rgba(40,188,211,0.8)'}}>
-          <Icon name="arrowLeft" size={40} color={COLOR.white} stroke={2.6} />
+      <div style={{position: 'absolute', left: QR.x + w + 40, top: QR.y + 70}}>
+        <div style={{width: 84, height: 84, borderRadius: 42, background: COLOR.cyanV, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          boxShadow: '0 8px 16px -10px rgba(40,188,211,0.7)'}}>
+          <Icon name="arrowLeft" size={42} color={COLOR.white} stroke={2.6} />
         </div>
-        <div style={{marginTop: 26, fontFamily: 'Poppins', fontWeight: 500, fontSize: 33, lineHeight: 1.3, color: COLOR.petrol, letterSpacing: '-0.01em'}}>
-          Aponte a câmera<br />do celular.
+        <div style={{marginTop: 24, fontFamily: 'Poppins', fontWeight: 500, fontSize: 44, lineHeight: 1.22, color: COLOR.petrol, letterSpacing: '-0.015em'}}>
+          Aponte a<br />câmera do<br />celular.
         </div>
       </div>
-      <div style={{position: 'absolute', left: QR.x + w + 44, top: QR.y + QR.band + w - 40, fontFamily: 'Poppins', fontWeight: 600, fontSize: 30, color: COLOR.petrol, letterSpacing: '-0.01em'}}>
+      <div style={{position: 'absolute', left: QR.x + w + 40, top: QR.y + QR.band + w - 44, fontFamily: 'Poppins', fontWeight: 600, fontSize: 36, color: COLOR.petrol, letterSpacing: '-0.01em'}}>
         {COPY.site}
       </div>
     </>
@@ -124,9 +125,11 @@ const QRCodeBlock: React.FC = () => {
 // ---------------------------------------------------------------------------
 // Componentes flutuantes (sistema único, formatos variados)
 // ---------------------------------------------------------------------------
+const EDGE = 'inset 0 -5px 0 rgba(28,62,82,0.06), inset 0 2px 0 rgba(255,255,255,0.9)';
 const Pill: React.FC<{c: Extract<Comp, {kind: 'pill'}>}> = ({c}) => (
-  <div style={{display: 'flex', alignItems: 'center', gap: 22, height: 116, padding: '0 44px 0 16px', borderRadius: 58, background: 'rgba(255,255,255,0.97)', whiteSpace: 'nowrap', boxShadow: SHADOW()}}>
-    <div style={{width: 84, height: 84, borderRadius: 42, background: c.tone, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+  <div style={{display: 'flex', alignItems: 'center', gap: 22, height: 116, padding: '0 44px 0 16px', borderRadius: 58, background: '#FFFFFF', whiteSpace: 'nowrap', boxShadow: EDGE}}>
+    <div style={{width: 84, height: 84, borderRadius: 42, background: c.tone, display: 'flex', alignItems: 'center', justifyContent: 'center',
+      boxShadow: 'inset 0 -4px 0 rgba(28,62,82,0.12), inset 0 3px 0 rgba(255,255,255,0.35)'}}>
       <Icon name={c.icon} size={42} color={COLOR.petrol} stroke={2.1} />
     </div>
     <div>
@@ -143,7 +146,7 @@ const TicketCard: React.FC<{c: Extract<Comp, {kind: 'ticket'}>}> = ({c}) => {
   const n = 18;
   const d = `M${r} 0 H${w - r} A${r} ${r} 0 0 1 ${w} ${r} V${h / 2 - n} A${n} ${n} 0 0 0 ${w} ${h / 2 + n} V${h - r} A${r} ${r} 0 0 1 ${w - r} ${h} H${r} A${r} ${r} 0 0 1 0 ${h - r} V${h / 2 + n} A${n} ${n} 0 0 0 0 ${h / 2 - n} V${r} A${r} ${r} 0 0 1 ${r} 0 Z`;
   return (
-    <div style={{position: 'relative', width: w, height: h, filter: 'drop-shadow(0 22px 26px rgba(28,62,82,0.26)) drop-shadow(0 3px 6px rgba(28,62,82,0.08))'}}>
+    <div style={{position: 'relative', width: w, height: h}}>
       <svg width={w} height={h} style={{position: 'absolute', inset: 0}}>
         <path d={d} fill="#FFFFFF" />
         <line x1={150} y1={26} x2={150} y2={h - 26} stroke="rgba(28,62,82,0.18)" strokeWidth={3} strokeDasharray="2 10" strokeLinecap="round" />
@@ -160,7 +163,7 @@ const TicketCard: React.FC<{c: Extract<Comp, {kind: 'ticket'}>}> = ({c}) => {
 };
 
 const BigPin: React.FC<{tone: string; size: number}> = ({tone, size}) => (
-  <svg width={size} height={size * 1.3} viewBox="0 0 40 52" style={{display: 'block', overflow: 'visible', filter: 'drop-shadow(0 16px 16px rgba(28,62,82,0.28))'}}>
+  <svg width={size} height={size * 1.3} viewBox="0 0 40 52" style={{display: 'block', overflow: 'visible'}}>
     <path d="M20 51 C20 51 3 31.5 3 20 A17 17 0 0 1 37 20 C37 31.5 20 51 20 51 Z" fill={tone} />
     <path d="M9 13 A13 13 0 0 1 20 7" fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth={2.4} strokeLinecap="round" />
     <circle cx="20" cy="20" r="7.5" fill="#FFFFFF" />
@@ -174,7 +177,8 @@ const FloatingExperienceCard: React.FC<{c: Comp; sec: number; local: number; k: 
   if (c.kind === 'pin') return <BigPin tone={c.tone} size={c.size} />;
   if (c.kind === 'badge') {
     return (
-      <div style={{width: c.size, height: c.size, borderRadius: c.size * 0.3, background: c.tone, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: SHADOW()}}>
+      <div style={{width: c.size, height: c.size, borderRadius: c.size * 0.3, background: c.tone, display: 'flex', alignItems: 'center', justifyContent: 'center',
+        boxShadow: 'inset 0 -6px 0 rgba(28,62,82,0.12), inset 0 3px 0 rgba(255,255,255,0.35)'}}>
         <Icon name={c.icon} size={c.size * 0.48} color={COLOR.petrol} stroke={2.1} />
       </div>
     );
@@ -182,7 +186,7 @@ const FloatingExperienceCard: React.FC<{c: Comp; sec: number; local: number; k: 
   if (c.kind === 'rings') {
     const s = c.size;
     return (
-      <svg width={s} height={s} viewBox="-50 -50 100 100" style={{display: 'block', overflow: 'visible', filter: 'drop-shadow(0 10px 14px rgba(28,62,82,0.25))'}}>
+      <svg width={s} height={s} viewBox="-50 -50 100 100" style={{display: 'block', overflow: 'visible'}}>
         {[44, 31, 18].map((r, i) => (
           <circle key={r} r={r} fill="none" stroke={i === 1 ? '#FFFFFF' : c.tone} strokeWidth={6} strokeLinecap="round" pathLength={1}
             strokeDasharray={`${0.62 - i * 0.08} 1`} transform={`rotate(${(i % 2 ? -1 : 1) * local * (24 + i * 10) + i * 70})`} />
@@ -194,7 +198,7 @@ const FloatingExperienceCard: React.FC<{c: Comp; sec: number; local: number; k: 
   if (c.kind === 'speed') {
     const ls = [220, 150, 96];
     return (
-      <svg width={260} height={150} style={{display: 'block', overflow: 'visible', filter: 'drop-shadow(0 10px 12px rgba(28,62,82,0.22))'}}>
+      <svg width={260} height={150} style={{display: 'block', overflow: 'visible'}}>
         {ls.map((L, i) => {
           const dr = Math.min(1, Math.max(0, (local - 0.5 - i * 0.12) / 0.5));
           const slide = Math.sin((local + i * 0.4) * 2.4) * 8;
@@ -206,7 +210,7 @@ const FloatingExperienceCard: React.FC<{c: Comp; sec: number; local: number; k: 
   // equalizador
   return (
     <div style={{width: 150, height: 150, borderRadius: 44, background: 'rgba(255,255,255,0.97)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 10,
-      padding: '0 0 38px', boxSizing: 'border-box', boxShadow: SHADOW()}}>
+      padding: '0 0 38px', boxSizing: 'border-box', boxShadow: EDGE}}>
       {[0, 1, 2, 3].map((i) => {
         const h = 26 + 46 * (0.5 + 0.5 * Math.sin(local * (4.2 + i * 0.9) + i * 1.7 + k));
         return <div key={i} style={{width: 16, height: h, borderRadius: 8, background: i % 2 ? COLOR.pinkV : c.tone}} />;
@@ -220,16 +224,38 @@ const FloatingExperienceCard: React.FC<{c: Comp; sec: number; local: number; k: 
 // ---------------------------------------------------------------------------
 const frameCenter = {x: FRAME_BOX.x + FRAME_BOX.w / 2, y: FRAME_BOX.y + FRAME_BOX.h / 2};
 
-const Photo: React.FC<{s: Scene; age: number; clip?: string; dim?: number}> = ({s, age, clip, dim = 0}) => {
-  const z = (s.zoom ?? 1) * (1.0 + 0.045 * Math.min(1, age / (D + TR)));
+/** Zoom interno 100%→104% em toda a vida da foto (entrada + 6 s), com deriva própria; a moldura não se move. */
+const Photo: React.FC<{s: Scene; age: number; clip?: string; dim?: number; opacity?: number}> = ({s, age, clip, dim = 0, opacity = 1}) => {
+  const life = Math.min(1, Math.max(0, age / (D + TR)));
+  const k = life * life * (3 - 2 * life) * 0.35 + life * 0.65; // quase linear, sem trancos nas pontas
+  const z = (s.zoom ?? 1) * (1 + 0.04 * k);
+  const [dx, dy] = s.drift ?? [0, 0];
   return (
-    <div style={{position: 'absolute', left: FRAME_BOX.x, top: FRAME_BOX.y, width: FRAME_BOX.w, height: FRAME_BOX.h, overflow: 'hidden', clipPath: clip}}>
+    <div style={{position: 'absolute', left: FRAME_BOX.x, top: FRAME_BOX.y, width: FRAME_BOX.w, height: FRAME_BOX.h, overflow: 'hidden', clipPath: clip, opacity}}>
       <Img src={staticFile(s.photo)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.focus, filter: s.filter,
-        transform: `scale(${z}) translateX(${-8 * (age / D)}px)`, transformOrigin: s.focus}} />
+        transform: `translate(${dx * k}px, ${dy * k}px) scale(${z})`, transformOrigin: s.focus}} />
       {dim > 0 ? <div style={{position: 'absolute', inset: 0, background: `rgba(16,30,40,${dim})`}} /> : null}
     </div>
   );
 };
+
+/** Máscara orgânica: blob de contorno ondulado que cresce a partir da origem da cena. */
+const blobPath = (cx: number, cy: number, r: number, phase: number) => {
+  const n = 64;
+  let d = '';
+  for (let k = 0; k <= n; k++) {
+    const a = (k / n) * Math.PI * 2;
+    const rr = r * (1 + 0.11 * Math.sin(3 * a + phase) + 0.07 * Math.sin(5 * a - phase * 1.3) + 0.04 * Math.sin(2 * a + 1.7));
+    d += `${k ? 'L' : 'M'}${(cx + Math.cos(a) * rr).toFixed(1)} ${(cy + Math.sin(a) * rr).toFixed(1)}`;
+  }
+  return d + 'Z';
+};
+
+/** Flutuação lenta e periódica no loop (sem emendas): soma de senos com períodos que dividem o total. */
+const floatXY = (phi: number, seed: number, amp: number) => ({
+  x: amp * (0.6 * Math.sin(phi * 7 + seed * 1.9) + 0.4 * Math.sin(phi * 11 + seed * 3.3)),
+  y: amp * (0.6 * Math.cos(phi * 6 + seed * 2.3) + 0.4 * Math.sin(phi * 9 + seed * 0.7)),
+});
 
 export const HotelCampaign: React.FC = () => {
   const frame = useCurrentFrame();
@@ -242,67 +268,112 @@ export const HotelCampaign: React.FC = () => {
   const prev = SCENES[(i - 1 + N) % N];
   const cur = SCENES[i];
   const tr = Math.min(1, Math.max(0, local / TR));
-  const trE = EASE.inOut(tr);
-  const col = (k: 'a' | 'b' | 'pattern') => mixHex2(prev[k], cur[k], trE);
-  const swell = Math.sin(Math.PI * trE);
+  const trE = Easing.bezier(0.45, 0, 0.2, 1)(tr); // crescimento mais uniforme da máscara
+  const colE = EASE.inOut(Math.min(1, Math.max(0, (local + 0.15) / (TR + 0.3)))); // cor um pouco mais longa que a foto
+  const col = (k: 'a' | 'b' | 'pattern') => mixHex2(prev[k], cur[k], colE);
+  const swell = Math.sin(Math.PI * colE);
 
-  // revelação da nova foto: círculo que nasce do ponto de origem da cena
+  // ---- transição: blob orgânico + dissolução suave nas bordas (feather) + leve "respiro" da foto antiga
   const ox = cur.origin.x - FRAME_BOX.x;
   const oy = cur.origin.y - FRAME_BOX.y;
-  const R = trE * 1500;
+  const R = trE * 1450;
+  const blob = blobPath(ox, oy, R, slot * 1.3 + trE * 1.2);
+  const newOpacity = Math.min(1, 0.35 + tr * 1.6);
+
+  // planos de profundidade: fundo (formas) ~ lento; foto ~ fixa; componentes ~ mais amplos
+  const fA = floatXY(phi, 1, 7);
+  const fB = floatXY(phi, 4, 9);
+  const fP = floatXY(phi, 7, 5);
 
   return (
     <FontGate>
       <AbsoluteFill style={{background: COLOR.bg}}>
-        {/* ===== camadas de apoio (atrás da foto) ===== */}
-        <Pattern cx={1840 + 10 * Math.sin(phi * 2)} cy={470} r={290} color={col('pattern')} opacity={0.42} seed={11} rot={4 * Math.sin(phi * 3)} />
-        <div style={{position: 'absolute', left: 1000 - 190 + 8 * Math.sin(phi * 2), top: 214 - 190 + 6 * Math.cos(phi * 3), width: 380, height: 380, borderRadius: '50%',
-          background: col('a'), transform: `scale(${1 + 0.05 * swell})`}} />
-        <div style={{position: 'absolute', left: 1770 - 220, top: 950 - 180, width: 440, height: 360, borderRadius: 160, overflow: 'hidden', background: col('b'),
-          transform: `rotate(${-14 + 3 * Math.sin(phi * 2) + 5 * swell}deg)`}}>
+        {/* ===== plano de fundo (formas de apoio; se movem pouco) ===== */}
+        <div style={{position: 'absolute', inset: 0, transform: `translate(${fP.x}px, ${fP.y}px)`}}>
+          <Pattern cx={1840} cy={470} r={290} color={col('pattern')} opacity={0.42} seed={11} rot={3 * Math.sin(phi * 3) + 6 * swell} />
+        </div>
+        {(() => {
+          const L = 1000 - 190 + fA.x;
+          const Tp = 214 - 190 + fA.y;
+          const spread = colE * 1900;
+          return (
+            <div style={{position: 'absolute', left: L, top: Tp, width: 380, height: 380, borderRadius: '50%', overflow: 'hidden', background: prev.a,
+              transform: `scale(${1 + 0.04 * swell})`}}>
+              <div style={{position: 'absolute', inset: 0, background: cur.a, clipPath: colE < 1 ? `circle(${spread}px at ${cur.origin.x - L}px ${cur.origin.y - Tp}px)` : undefined}} />
+            </div>
+          );
+        })()}
+        <div style={{position: 'absolute', left: 1770 - 220 + fB.x, top: 950 - 180 + fB.y, width: 440, height: 360, borderRadius: 160, overflow: 'hidden', background: prev.b,
+          transform: `rotate(${-14 + 2.5 * Math.sin(phi * 2) + 4 * swell}deg)`}}>
+          <div style={{position: 'absolute', inset: 0, background: cur.b,
+            clipPath: colE < 1 ? `circle(${colE * 1900}px at ${cur.origin.x - (1770 - 220 + fB.x)}px ${cur.origin.y - (950 - 180 + fB.y)}px)` : undefined}} />
           <svg width={440} height={360} style={{position: 'absolute', inset: 0}}>
-            <g fill="none" stroke={mixHex2(col('b'), COLOR.petrol, 0.16)} strokeWidth={9} strokeLinecap="round" opacity={0.55}
-              transform={`rotate(${6 * Math.sin(phi)} 220 180)`}>
+            <g fill="none" stroke={mixHex2(cur.b, COLOR.petrol, 0.16)} strokeWidth={9} strokeLinecap="round" opacity={0.55}
+              transform={`translate(${-30 * Math.sin(phi * 4)} 0) rotate(${5 * Math.sin(phi)} 220 180)`}>
               {[0, 1, 2, 3, 4, 5].map((k) => (
-                <path key={k} d={`M -40 ${40 + k * 56} C 60 ${10 + k * 56}, 140 ${80 + k * 56}, 240 ${40 + k * 56} S 420 ${10 + k * 56}, 520 ${50 + k * 56}`} />
+                <path key={k} d={`M -80 ${40 + k * 56} C 20 ${10 + k * 56}, 100 ${80 + k * 56}, 200 ${40 + k * 56} S 380 ${10 + k * 56}, 480 ${50 + k * 56} S 640 ${10 + k * 56}, 740 ${40 + k * 56}`} />
               ))}
             </g>
           </svg>
         </div>
 
-        {/* ===== foto principal na moldura autoral ===== */}
-        <div style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 36px 44px rgba(28,62,82,0.26))'}}>
+        {/* ===== foto principal: moldura imóvel, sombra leve ===== */}
+        <div style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 18px 26px rgba(28,62,82,0.16)) drop-shadow(0 2px 4px rgba(28,62,82,0.06))'}}>
           <div style={{position: 'absolute', inset: 0, clipPath: `path('${FRAME_D}')`}}>
-            {tr < 1 ? <Photo s={prev} age={D + local} dim={0.08 * trE} /> : null}
-            <Photo s={cur} age={local} clip={tr < 1 ? `circle(${R}px at ${ox}px ${oy}px)` : undefined} />
-            {tr > 0 && tr < 1 ? (
-              <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
-                <circle cx={cur.origin.x} cy={cur.origin.y} r={R} fill="none" stroke="#FFFFFF" strokeWidth={10 * (1 - trE)} opacity={0.9} />
-              </svg>
-            ) : null}
+            {tr < 1 ? <Photo s={prev} age={D + local} dim={0.06 * trE} /> : null}
+            {tr < 1 ? (
+              <>
+                {/* halo cromático da próxima cena precede a foto */}
+                <svg width={FRAME_BOX.w} height={FRAME_BOX.h} style={{position: 'absolute', left: FRAME_BOX.x, top: FRAME_BOX.y}}>
+                  <defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22" /></filter></defs>
+                  <path d={blobPath(ox, oy, R * 1.12 + 40, slot * 1.3 + trE * 1.2 + 0.4)} fill={cur.a} opacity={0.55 * (1 - trE)} filter="url(#soft)" />
+                </svg>
+                <div style={{position: 'absolute', inset: 0, WebkitMaskImage: `url("data:image/svg+xml;utf8,${encodeURIComponent(
+                  `<svg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'><defs><filter id='f' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='26'/></filter></defs><path transform='translate(${FRAME_BOX.x} ${FRAME_BOX.y})' d='${blob}' fill='white' filter='url(%23f)'/></svg>`,
+                ).replace(/%2523/g, '%23')}")`, WebkitMaskSize: '1920px 1080px', WebkitMaskRepeat: 'no-repeat'}}>
+                  <Photo s={cur} age={local} opacity={newOpacity} />
+                </div>
+              </>
+            ) : <Photo s={cur} age={local} />}
           </div>
         </div>
 
-        {/* anel de acento sobre o canto inferior esquerdo da moldura */}
-        <svg width={1920} height={1080} style={{position: 'absolute', inset: 0}}>
+        {/* anel de acento (plano intermediário) */}
+        <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, transform: `translate(${fA.x * 0.6}px, ${fA.y * 0.6}px)`}}>
           <circle cx={1004} cy={906} r={176} fill="none" stroke={col('b')} strokeWidth={9} strokeLinecap="round" pathLength={1}
-            strokeDasharray={`${0.3 + 0.04 * Math.sin(phi * 2)} 1`} transform={`rotate(${96 + 10 * Math.sin(phi * 3)} 1004 906)`} />
+            strokeDasharray={`${0.3 + 0.04 * Math.sin(phi * 2)} 1`} transform={`rotate(${96 + 10 * Math.sin(phi * 3) + 20 * swell} 1004 906)`} />
         </svg>
 
-        {/* ===== componentes da cena (emergem da foto) ===== */}
+        {/* ===== componentes 2.5D: emergem da foto, flutuam, com sombra de contato ===== */}
         {cur.comps.map((c, k) => {
-          const start = slot * D + 0.42 + k * 0.22;
+          const start = slot * D + TR * 0.55 + k * 0.18;
           const e = sp(frame, fps, start, SPRING.soft);
           if (e <= 0) return null;
-          const out = pr(frame, fps, slot * D + D - 0.62 + k * 0.08, slot * D + D - 0.22 + k * 0.08, EASE.inOut);
-          const from = {x: (frameCenter.x - c.x) * 0.14, y: (frameCenter.y - c.y) * 0.14};
-          const float = 5 * Math.sin(local * 1.6 + k * 2);
+          const out = pr(frame, fps, slot * D + D - 0.55 + k * 0.08, slot * D + D - 0.12 + k * 0.08, EASE.inOut);
+          const depth = k === 0 ? 1 : 0.7; // o card principal está mais perto do espectador
+          const from = {x: (frameCenter.x - c.x) * 0.16, y: (frameCenter.y - c.y) * 0.16};
+          const fl = floatXY(phi, 10 + k * 5, 6 * depth);
+          const lift = 18 * depth + fl.y * 0.6; // altura sobre a foto → distância da sombra
+          const tiltX = 8 * (1 - e) + 2.2 * Math.sin(phi * 5 + k);
+          const tiltY = (k ? -1 : 1) * (10 * (1 - e) + 2.5 * Math.sin(phi * 4 + k * 2));
+          const op = Math.min(1, e * 1.6) * (1 - out);
+          const tx = lerp(e, from.x, 0) + fl.x;
+          const ty = lerp(e, from.y, 0) + fl.y - 18 * out;
           return (
-            <div key={`${cur.id}-${k}`} style={{position: 'absolute', left: c.x, top: c.y, opacity: Math.min(1, e * 1.8) * (1 - out),
-              transform: `translate(${lerp(e, from.x, 0)}px, ${lerp(e, from.y, 0) + float - 14 * out}px) rotate(${lerp(e, c.rot * 0.4, c.rot)}deg) scale(${lerp(e, 0.86, 1) * (1 - 0.04 * out)})`,
-              filter: e < 0.98 ? `blur(${(1 - e) * 7}px)` : undefined, transformOrigin: '50% 60%'}}>
-              <FloatingExperienceCard c={c} sec={t} local={local} k={k} />
-            </div>
+            <React.Fragment key={`${cur.id}-${k}`}>
+              {/* sombra de contato: suave, desloca e abre conforme a altura */}
+              <div style={{position: 'absolute', left: c.x + tx + 30, top: c.y + ty + lift + (c.kind === 'pin' ? c.size * 1.15 : c.kind === 'rings' ? c.size * 0.8 : 70),
+                width: c.kind === 'pill' ? 420 : c.kind === 'ticket' ? 480 : 120, height: 34, borderRadius: '50%',
+                background: 'radial-gradient(closest-side, rgba(28,62,82,0.32), rgba(28,62,82,0))', opacity: op * (0.75 - 0.25 * (lift / 30)),
+                filter: `blur(${8 + lift * 0.4}px)`, transform: `rotate(${c.rot}deg) scaleX(${0.9 + 0.1 * e})`}} />
+              <div style={{position: 'absolute', left: c.x, top: c.y, opacity: op, transformOrigin: '50% 60%',
+                filter: e < 0.98 ? `blur(${(1 - e) * 6}px)` : undefined,
+                transform: `translate(${tx}px, ${ty}px) perspective(1400px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) rotate(${lerp(e, c.rot * 0.3, c.rot)}deg) scale(${lerp(e, 0.88, 1) * (1 - 0.04 * out)})`}}>
+                <div style={{filter: `drop-shadow(0 ${10 + lift * 0.5}px ${16 + lift * 0.6}px rgba(28,62,82,${0.14 + 0.04 * depth}))`}}>
+                  <FloatingExperienceCard c={c} sec={t} local={local} k={k} />
+                </div>
+              </div>
+            </React.Fragment>
           );
         })}
 
