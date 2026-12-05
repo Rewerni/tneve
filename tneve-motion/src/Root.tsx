@@ -52,6 +52,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="EP02-GUIDES" component={EpisodeV2} durationInFrames={Math.round(DURATION_V2 * EP02_FPS)} fps={EP02_FPS} width={W} height={H} defaultProps={{guides: true}} />
     {/* TV de hotel — 1920×1080, 30 fps, loop contínuo */}
     <Composition id="HOTEL-TV-LOOP" component={HotelCampaign} durationInFrames={HOTEL_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="HOTEL-TV-LOOP-OCEANO" component={HotelCampaign} durationInFrames={HOTEL_FRAMES} fps={30} width={1920} height={1080} defaultProps={{dark: true}} />
     {/* EP03 — Convite para evento público (sem áudio, 60 fps) */}
     <Composition id="EP03-CONVITE-PUBLICO" component={Episode03} durationInFrames={Math.round(EP03_DURATION * 60)} fps={60} width={W} height={H} defaultProps={{guides: false}} />
     <Composition id="EP03-GUIDES" component={Episode03} durationInFrames={Math.round(EP03_DURATION * 60)} fps={60} width={W} height={H} defaultProps={{guides: true}} />

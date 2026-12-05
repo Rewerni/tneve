@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {createContext, useContext} from 'react';
 import {AbsoluteFill, Easing, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Icon} from '../campaign/Icons';
 import {EASE, lerp, pr, sp, SPRING} from '../campaign/motion';
@@ -72,34 +72,41 @@ const Pattern: React.FC<{cx: number; cy: number; r: number; color: string; opaci
 // ---------------------------------------------------------------------------
 // Região esquerda — 100% estática
 // ---------------------------------------------------------------------------
-const FixedBrandPanel: React.FC = () => (
+const DarkCtx = createContext(false);
+/** Tema escuro (azul-oceano): só cores; layout, tipografia e animações idênticos à versão clara. */
+const DK = {bg: '#0C4055', title: '#F9FAFD', pink: '#F7889E', sub: '#E0EDF2', strong: '#FFFFFF', cyanLight: '#7ADCEC', icon: '#9FC0D6'};
+const FixedBrandPanel: React.FC = () => {
+  const dark = useContext(DarkCtx);
+  return (
   <>
     {/* logo oficial */}
     <div style={{position: 'absolute', left: 80, top: 66, display: 'flex', alignItems: 'center', gap: 20}}>
-      <div style={{width: 84, height: 84, borderRadius: '23.5%', overflow: 'hidden', boxShadow: '0 4px 10px -6px rgba(28,62,82,0.35)'}}>
+      <div style={{width: 84, height: 84, borderRadius: '23.5%', overflow: 'hidden', boxShadow: dark ? '0 0 0 2.5px rgba(249,250,253,0.28), 0 8px 18px -8px rgba(0,14,22,0.6)' : '0 4px 10px -6px rgba(28,62,82,0.35)'}}>
         <Img src={staticFile(ASSETS.logo)} style={{display: 'block', width: '100%', height: '100%'}} />
       </div>
-      <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 56, color: COLOR.petrol, letterSpacing: '-0.025em', lineHeight: 1}}>tneve</span>
+      <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 56, color: dark ? DK.title : COLOR.petrol, letterSpacing: '-0.025em', lineHeight: 1}}>tneve</span>
     </div>
 
     {/* título */}
     <div style={{position: 'absolute', left: 76, top: 206, fontFamily: 'Poppins', fontWeight: 600, fontSize: 106, lineHeight: 1.0, letterSpacing: '-0.042em',
-      color: COLOR.petrol, whiteSpace: 'nowrap'}}>
+      color: dark ? DK.title : COLOR.petrol, whiteSpace: 'nowrap'}}>
       <div>{COPY.headline[0]}</div>
-      <div>{COPY.headline[1]}<span style={{color: COLOR.pinkText, fontWeight: 700}}>{COPY.headline[2]}</span></div>
+      <div>{COPY.headline[1]}<span style={{color: dark ? DK.pink : COLOR.pinkText, fontWeight: 700}}>{COPY.headline[2]}</span></div>
     </div>
 
     {/* subtítulo */}
-    <div style={{position: 'absolute', left: 80, top: 452, width: 700, fontFamily: 'Poppins', fontWeight: 400, fontSize: 37, lineHeight: 1.36, color: COLOR.ink2, letterSpacing: '-0.012em'}}>
-      Descubra <span style={{fontWeight: 500, color: COLOR.petrol}}>eventos, lugares e experiências</span> perto de você.
+    <div style={{position: 'absolute', left: 80, top: 452, width: 700, fontFamily: 'Poppins', fontWeight: 400, fontSize: 37, lineHeight: 1.36, color: dark ? DK.sub : COLOR.ink2, letterSpacing: '-0.012em'}}>
+      Descubra <span style={{fontWeight: 500, color: dark ? DK.strong : COLOR.petrol}}>eventos, lugares e experiências</span> perto de você.
     </div>
 
     <QRCodeBlock />
   </>
-);
+  );
+};
 
 const QR = {x: 80, y: 600, img: 316, pad: 14, band: 56};
 const QRCodeBlock: React.FC = () => {
+  const dark = useContext(DarkCtx);
   const w = QR.img + QR.pad * 2;
   const bottom = QR.y + QR.band + w; // 986
   const cx = QR.x + w + 52; // coluna de texto ao lado do QR
@@ -107,9 +114,9 @@ const QRCodeBlock: React.FC = () => {
     <>
       {/* cartão do QR (arquivo oficial, fundo branco, margem preservada) */}
       <div style={{position: 'absolute', left: QR.x, top: QR.y, width: w, borderRadius: 30, overflow: 'hidden', background: COLOR.white,
-        boxShadow: '0 1px 2px rgba(28,62,82,0.05), 0 14px 30px -20px rgba(28,62,82,0.28)'}}>
-        <div style={{height: QR.band, background: COLOR.petrol, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontFamily: 'Poppins', fontWeight: 600, fontSize: 28, color: COLOR.white, letterSpacing: '-0.005em'}}>{COPY.cta}</div>
+        boxShadow: dark ? '0 2px 4px rgba(0,14,22,0.25), 0 22px 44px -22px rgba(0,14,22,0.6)' : '0 1px 2px rgba(28,62,82,0.05), 0 14px 30px -20px rgba(28,62,82,0.28)'}}>
+        <div style={{height: QR.band, background: dark ? COLOR.cyanV : COLOR.petrol, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontFamily: 'Poppins', fontWeight: 600, fontSize: 28, color: dark ? '#0B3142' : COLOR.white, letterSpacing: '-0.005em'}}>{COPY.cta}</div>
         <div style={{padding: QR.pad, background: COLOR.white}}>
           <Img src={staticFile(ASSETS.qr)} style={{display: 'block', width: QR.img, height: QR.img}} />
         </div>
@@ -117,22 +124,22 @@ const QRCodeBlock: React.FC = () => {
 
       {/* instrução: botão circular com seta (aponta para o QR) e texto logo abaixo */}
       <div style={{position: 'absolute', left: cx, top: QR.y + QR.band + 26}}>
-        <div style={{width: 76, height: 76, borderRadius: 38, background: COLOR.cyanV, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          boxShadow: '0 10px 20px -12px rgba(40,188,211,0.75)'}}>
-          <Icon name="arrowLeft" size={38} color={COLOR.white} stroke={2.6} />
+        <div style={{width: 76, height: 76, borderRadius: 38, background: dark ? DK.title : COLOR.cyanV, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          boxShadow: dark ? '0 12px 22px -12px rgba(0,14,22,0.6)' : '0 10px 20px -12px rgba(40,188,211,0.75)'}}>
+          <Icon name="arrowLeft" size={38} color={dark ? '#0B3142' : COLOR.white} stroke={2.6} />
         </div>
-        <div style={{marginTop: 26, fontFamily: 'Poppins', fontWeight: 500, fontSize: 38, lineHeight: 1.22, color: COLOR.petrol, letterSpacing: '-0.018em', whiteSpace: 'nowrap'}}>
-          Aponte a câmera<br />do <span style={{color: COLOR.cyanText}}>celular.</span>
+        <div style={{marginTop: 26, fontFamily: 'Poppins', fontWeight: 500, fontSize: 38, lineHeight: 1.22, color: dark ? DK.title : COLOR.petrol, letterSpacing: '-0.018em', whiteSpace: 'nowrap'}}>
+          Aponte a câmera<br />do <span style={{color: dark ? DK.cyanLight : COLOR.cyanText}}>celular.</span>
         </div>
       </div>
 
       {/* rodapé discreto: site e Instagram */}
-      <div style={{position: 'absolute', left: cx, top: bottom - 96, fontFamily: 'Poppins', fontWeight: 500, fontSize: 29, color: COLOR.petrol, letterSpacing: '-0.01em', lineHeight: 1}}>
+      <div style={{position: 'absolute', left: cx, top: bottom - 96, fontFamily: 'Poppins', fontWeight: 500, fontSize: 29, color: dark ? DK.sub : COLOR.petrol, letterSpacing: '-0.01em', lineHeight: 1}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 40}}>
-          <Icon name="globe" size={27} color={COLOR.muted} stroke={2} />{COPY.site}
+          <Icon name="globe" size={27} color={dark ? DK.icon : COLOR.muted} stroke={2} />{COPY.site}
         </div>
         <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 40, marginTop: 14}}>
-          <Icon name="instagram" size={27} color={COLOR.muted} stroke={2} />{COPY.instagram}
+          <Icon name="instagram" size={27} color={dark ? DK.icon : COLOR.muted} stroke={2} />{COPY.instagram}
         </div>
       </div>
     </>
@@ -274,7 +281,8 @@ const floatXY = (phi: number, seed: number, amp: number) => ({
   y: amp * (0.6 * Math.cos(phi * 6 + seed * 2.3) + 0.4 * Math.sin(phi * 9 + seed * 0.7)),
 });
 
-export const HotelCampaign: React.FC = () => {
+export const HotelCampaign: React.FC<{dark?: boolean}> = ({dark = false}) => {
+  const SH = dark ? '0,14,22' : '28,62,82';
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -304,10 +312,14 @@ export const HotelCampaign: React.FC = () => {
 
   return (
     <FontGate>
-      <AbsoluteFill style={{background: COLOR.bg}}>
+      <DarkCtx.Provider value={dark}>
+      <AbsoluteFill style={{background: dark ? DK.bg : COLOR.bg}}>
+        {dark ? (
+          <AbsoluteFill style={{background: 'radial-gradient(70% 90% at 72% 46%, rgba(20,104,130,0.55), rgba(20,104,130,0) 70%), radial-gradient(60% 70% at 8% 100%, rgba(5,34,46,0.55), rgba(5,34,46,0) 70%)'}} />
+        ) : null}
         {/* ===== plano de fundo (formas de apoio; se movem pouco) ===== */}
         <div style={{position: 'absolute', inset: 0, transform: `translate(${fP.x}px, ${fP.y}px)`}}>
-          <Pattern cx={1840} cy={470} r={290} color={col('pattern')} opacity={0.42} seed={11} rot={3 * Math.sin(phi * 3) + 6 * swell} />
+          <Pattern cx={1840} cy={470} r={290} color={col('pattern')} opacity={dark ? 0.62 : 0.42} seed={11} rot={3 * Math.sin(phi * 3) + 6 * swell} />
         </div>
         {(() => {
           const L = 1000 - 190 + fA.x;
@@ -335,7 +347,7 @@ export const HotelCampaign: React.FC = () => {
         </div>
 
         {/* ===== foto principal: moldura imóvel, sombra leve ===== */}
-        <div style={{position: 'absolute', inset: 0, filter: 'drop-shadow(0 18px 26px rgba(28,62,82,0.16)) drop-shadow(0 2px 4px rgba(28,62,82,0.06))'}}>
+        <div style={{position: 'absolute', inset: 0, filter: dark ? 'drop-shadow(0 24px 34px rgba(0,14,22,0.45)) drop-shadow(0 2px 4px rgba(0,14,22,0.2))' : 'drop-shadow(0 18px 26px rgba(28,62,82,0.16)) drop-shadow(0 2px 4px rgba(28,62,82,0.06))'}}>
           <div style={{position: 'absolute', inset: 0, clipPath: `path('${FRAME_D}')`}}>
             {tr < 1 ? <Photo s={prev} age={D + local} dim={0.06 * trE} /> : null}
             {tr < 1 ? (
@@ -381,12 +393,12 @@ export const HotelCampaign: React.FC = () => {
               {/* sombra de contato: suave, desloca e abre conforme a altura */}
               <div style={{position: 'absolute', left: c.x + tx + 30, top: c.y + ty + lift + (c.kind === 'pin' ? c.size * 1.15 : c.kind === 'rings' ? c.size * 0.8 : 70),
                 width: c.kind === 'pill' ? 420 : c.kind === 'ticket' ? 480 : 120, height: 34, borderRadius: '50%',
-                background: 'radial-gradient(closest-side, rgba(28,62,82,0.32), rgba(28,62,82,0))', opacity: op * (0.75 - 0.25 * (lift / 30)),
+                background: `radial-gradient(closest-side, rgba(${SH},${dark ? 0.55 : 0.32}), rgba(${SH},0))`, opacity: op * (0.75 - 0.25 * (lift / 30)),
                 filter: `blur(${8 + lift * 0.4}px)`, transform: `rotate(${c.rot}deg) scaleX(${0.9 + 0.1 * e})`}} />
               <div style={{position: 'absolute', left: c.x, top: c.y, opacity: op, transformOrigin: '50% 60%',
                 filter: e < 0.98 ? `blur(${(1 - e) * 6}px)` : undefined,
                 transform: `translate(${tx}px, ${ty}px) perspective(1400px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) rotate(${lerp(e, c.rot * 0.3, c.rot)}deg) scale(${lerp(e, 0.88, 1) * (1 - 0.04 * out)})`}}>
-                <div style={{filter: `drop-shadow(0 ${10 + lift * 0.5}px ${16 + lift * 0.6}px rgba(28,62,82,${0.14 + 0.04 * depth}))`}}>
+                <div style={{filter: `drop-shadow(0 ${10 + lift * 0.5}px ${16 + lift * 0.6}px rgba(${SH},${(dark ? 0.32 : 0.14) + 0.04 * depth}))`}}>
                   <FloatingExperienceCard c={c} sec={t} local={local} k={k} />
                 </div>
               </div>
@@ -397,6 +409,7 @@ export const HotelCampaign: React.FC = () => {
         {/* ===== região esquerda: fixa durante todo o loop ===== */}
         <FixedBrandPanel />
       </AbsoluteFill>
+      </DarkCtx.Provider>
     </FontGate>
   );
 };
