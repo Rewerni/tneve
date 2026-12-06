@@ -60,7 +60,8 @@ export type Comp =
   | {kind: 'badge'; x: number; y: number; rot: number; icon: IconName; tone: string; size: number}
   | {kind: 'rings'; x: number; y: number; rot: number; tone: string; size: number}
   | {kind: 'speed'; x: number; y: number; rot: number; tone: string}
-  | {kind: 'eq'; x: number; y: number; rot: number; tone: string};
+  | {kind: 'eq'; x: number; y: number; rot: number; tone: string}
+  | {kind: 'segment'; x: number; y: number; rot: number; tone: string}; // seletor real do app: Antes · Agora · Depois
 
 export type Scene = {
   id: string;
@@ -74,12 +75,24 @@ export type Scene = {
   pattern: string; // traço do pattern monocromático
   origin: {x: number; y: number}; // de onde a nova foto é revelada
   comps: Comp[];
+  /** Pins oficiais do mapa (coordenadas na moldura, ponta do pin); o último é o destacado. */
+  pins?: [number, number][];
 };
 
 export const SCENES: Scene[] = [
   {
+    // Mapa real do TNEVE (vista 3D de Maceió, captura limpa) + pins oficiais nas posições reais da captura com pins.
+    id: 'mapa', photo: 'hotel/mapa.png', focus: '60% 30%', zoom: 1.15, drift: [-10, -4],
+    a: COLOR.yellow, b: COLOR.pinkV, pattern: COLOR.pinkV, origin: {x: 1380, y: 540},
+    pins: [[331.5, 343.1], [73.9, 538.5], [553.3, 319.9], [414.9, 491.0], [608.2, 319.9], [750.7, 431.8]],
+    comps: [
+      {kind: 'pill', x: 868, y: 772, rot: -2, icon: 'pin', tone: COLOR.yellow, cat: 'EXPLORE O MAPA', title: 'Descubra o que tem por perto'},
+      {kind: 'segment', x: 1392, y: 150, rot: 3, tone: COLOR.gold},
+    ],
+  },
+  {
     id: 'praia', photo: 'hotel/praia.jpg', focus: '66% 52%', drift: [-10, 0],
-    a: COLOR.cyanV, b: COLOR.yellow, pattern: COLOR.cyanV, origin: {x: 1650, y: 240},
+    a: COLOR.cyanV, b: COLOR.yellow, pattern: COLOR.cyanV, origin: {x: 1729, y: 564}, // nasce do pin destacado na orla de Ponta Verde
     comps: [
       {kind: 'pill', x: 862, y: 742, rot: -3, icon: 'pin', tone: COLOR.cyanV, cat: 'LUGARES', title: 'Passeios na orla'},
       {kind: 'pin', x: 1640, y: 140, rot: 6, tone: COLOR.yellow, size: 150},

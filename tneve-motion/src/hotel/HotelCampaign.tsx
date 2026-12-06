@@ -231,6 +231,16 @@ const FloatingExperienceCard: React.FC<{c: Comp; sec: number; local: number; k: 
       </svg>
     );
   }
+  if (c.kind === 'segment') {
+    return (
+      <div style={{display: 'flex', gap: 6, padding: 8, borderRadius: 48, background: '#FFFFFF', boxShadow: EDGE}}>
+        {['Antes', 'Agora', 'Depois'].map((t) => (
+          <div key={t} style={{height: 72, padding: '0 30px', borderRadius: 36, display: 'flex', alignItems: 'center', fontFamily: 'Poppins', fontWeight: 600, fontSize: 30,
+            letterSpacing: '-0.01em', background: t === 'Agora' ? c.tone : 'transparent', color: t === 'Agora' ? COLOR.petrol : '#5E6A75'}}>{t}</div>
+        ))}
+      </div>
+    );
+  }
   // equalizador
   return (
     <div style={{width: 150, height: 150, borderRadius: 44, background: 'rgba(255,255,255,0.97)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 10,
@@ -249,6 +259,51 @@ const FloatingExperienceCard: React.FC<{c: Comp; sec: number; local: number; k: 
 const frameCenter = {x: FRAME_BOX.x + FRAME_BOX.w / 2, y: FRAME_BOX.y + FRAME_BOX.h / 2};
 
 /** Zoom interno 100%→104% em toda a vida da foto (entrada + 6 s), com deriva própria; a moldura não se move. */
+/** Pin oficial do mapa do TNEVE: gota azul-petróleo com ponto branco. */
+const OfficialPin: React.FC<{w: number}> = ({w}) => (
+  <svg width={w} height={w * 1.38} viewBox="0 0 29 40" style={{display: 'block', overflow: 'visible'}}>
+    <path d="M14.5 39.5 C14.5 39.5 1.5 24.5 1.5 14.5 A13 13 0 0 1 27.5 14.5 C27.5 24.5 14.5 39.5 14.5 39.5 Z" fill="#1C3E52" stroke="rgba(255,255,255,0.55)" strokeWidth={1} />
+    <circle cx="14.5" cy="14" r="4.6" fill="#FFFFFF" />
+  </svg>
+);
+
+/** Pins caem um a um (mola, sombra de contato); o último — na orla de Ponta Verde — é o destacado. */
+const MapPins: React.FC<{pins: [number, number][]; age: number}> = ({pins, age}) => {
+  const {fps} = useVideoConfig();
+  const f = Math.round(age * fps);
+  const PW = 38;
+  return (
+    <>
+      {pins.map(([x, y], i) => {
+        const hl = i === pins.length - 1;
+        const at = 0.75 + i * 0.2 * (1 - 0.06 * i) + (hl ? 0.25 : 0);
+        const d = sp(f, fps, at, SPRING.settle);
+        if (d <= 0) return null;
+        const w = hl ? PW * (1 + 0.16 * pr(f, fps, at + 0.35, at + 0.8, EASE.out)) : PW;
+        const ring = (k: number) => {
+          const r = pr(f, fps, at + 0.4 + k * 0.55, at + 1.6 + k * 0.55, EASE.out);
+          return r > 0 && r < 1 ? (
+            <div key={k} style={{position: 'absolute', left: x - 46, top: y - 18, width: 92, height: 36, borderRadius: '50%', border: `3px solid ${COLOR.cyanV}`,
+              transform: `scale(${0.3 + 1.4 * r})`, opacity: 0.9 * (1 - r)}} />
+          ) : null;
+        };
+        return (
+          <React.Fragment key={i}>
+            {hl ? [0, 1, 2].map(ring) : null}
+            <div style={{position: 'absolute', left: x - 13, top: y - 4, width: 26, height: 8, borderRadius: '50%', background: 'rgba(20,40,55,0.32)', filter: 'blur(2px)',
+              transform: `scale(${lerp(d, 0.4, 1)})`, opacity: Math.min(1, d * 1.5)}} />
+            <div style={{position: 'absolute', left: x - w / 2, top: y - w * 1.38, transform: `translateY(${-60 * (1 - d)}px)`, transformOrigin: '50% 100%', opacity: Math.min(1, d * 3),
+              filter: 'drop-shadow(0 4px 4px rgba(20,40,55,0.25))'}}>
+              <OfficialPin w={w} />
+            </div>
+          </React.Fragment>
+        );
+      })}
+    </>
+  );
+};
+
+/** Zoom interno 100%→104% em toda a vida da foto (entrada + 6 s), com deriva própria; a moldura não se move. */
 const Photo: React.FC<{s: Scene; age: number; clip?: string; dim?: number; opacity?: number}> = ({s, age, clip, dim = 0, opacity = 1}) => {
   const life = Math.min(1, Math.max(0, age / (D + TR)));
   const k = life * life * (3 - 2 * life) * 0.35 + life * 0.65; // quase linear, sem trancos nas pontas
@@ -256,8 +311,10 @@ const Photo: React.FC<{s: Scene; age: number; clip?: string; dim?: number; opaci
   const [dx, dy] = s.drift ?? [0, 0];
   return (
     <div style={{position: 'absolute', left: FRAME_BOX.x, top: FRAME_BOX.y, width: FRAME_BOX.w, height: FRAME_BOX.h, overflow: 'hidden', clipPath: clip, opacity}}>
-      <Img src={staticFile(s.photo)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.focus, filter: s.filter,
-        transform: `translate(${dx * k}px, ${dy * k}px) scale(${z})`, transformOrigin: s.focus}} />
+      <div style={{position: 'absolute', inset: 0, transform: `translate(${dx * k}px, ${dy * k}px) scale(${z})`, transformOrigin: s.focus}}>
+        <Img src={staticFile(s.photo)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.focus, filter: s.filter, display: 'block'}} />
+        {s.pins ? <MapPins pins={s.pins} age={age} /> : null}
+      </div>
       {dim > 0 ? <div style={{position: 'absolute', inset: 0, background: `rgba(16,30,40,${dim})`}} /> : null}
     </div>
   );
