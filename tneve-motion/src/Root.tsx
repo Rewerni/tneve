@@ -9,6 +9,7 @@ import {Episode01} from './ep01/Episode01';
 import {DURATION_S as EP01_S, FPS as EP01_FPS} from './ep01/data';
 import {Episode02} from './ep02/Episode02';
 import {DURATION_V2, EpisodeV2} from './ep02/EpisodeV2';
+import {DURATION_V3, EpisodeV3} from './ep02/EpisodeV3';
 import {LaunchLP, LP_DURATION} from './lp/LaunchLP';
 import {EP03_DURATION, Episode03} from './ep03/Episode03';
 import {HOTEL_FRAMES, HotelCampaign} from './hotel/HotelCampaign';
@@ -59,6 +60,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Lançamento da página TNEVE para Empresas (sem áudio, 60 fps) */}
     <Composition id="LP-EMPRESAS-LANCAMENTO" component={LaunchLP} durationInFrames={LP_DURATION * 60} fps={60} width={W} height={H} defaultProps={{guides: false}} />
     <Composition id="LP-EMPRESAS-GUIDES" component={LaunchLP} durationInFrames={LP_DURATION * 60} fps={60} width={W} height={H} defaultProps={{guides: true}} />
+    {/* EP02 v3 — versão coletiva (Otávio convida um grupo de amigos) */}
+    <Composition id="EP02-V3-GALERA" component={EpisodeV3} durationInFrames={Math.round(DURATION_V3 * EP02_FPS)} fps={EP02_FPS} width={W} height={H} defaultProps={{guides: false}} />
     {/* versão 1 do EP02 (arquivo, substituída pela v2 a pedido) */}
     <Composition id="EP02-V1-ARQUIVO" component={Episode02} durationInFrames={Math.round(EP02_S * EP02_FPS)} fps={EP02_FPS} width={W} height={H} defaultProps={{guides: false}} />
     <Composition id="EP01-GUIDES" component={Episode01} durationInFrames={Math.round(EP01_S * EP01_FPS)} fps={EP01_FPS} width={W} height={H} defaultProps={{guides: true}} />
