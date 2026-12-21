@@ -12,9 +12,9 @@ import {ASSETS, COLOR, Comp, COPY, FRAME, FRAME_BOX, HOTEL, mixHex2, Scene, SCEN
 type Layout = {W: number; H: number; vertical: boolean; s: number; box: {x: number; y: number; w: number; h: number}; frameD: string;
   map: (x: number, y: number) => {x: number; y: number}; comp: (c: Comp) => {x: number; y: number}};
 const mkLayout = (vertical: boolean): Layout => {
-  const s = vertical ? 0.92 : 1;
-  const ox = vertical ? 200 : FRAME_BOX.x;
-  const oy = vertical ? 620 : FRAME_BOX.y;
+  const s = vertical ? 0.8 : 1;
+  const ox = vertical ? 300 : FRAME_BOX.x;
+  const oy = vertical ? 618 : FRAME_BOX.y;
   const W = vertical ? 1080 : 1920;
   const map = (x: number, y: number) => ({x: ox + (x - FRAME_BOX.x) * s, y: oy + (y - FRAME_BOX.y) * s});
   const width = (c: Comp) => (c.kind === 'segment' ? 540 : c.kind === 'ticket' ? 540 : c.kind === 'rings' ? c.size : c.kind === 'speed' ? 260 : c.kind === 'pill' ? 0 : c.kind === 'eq' ? 150 : c.size);
@@ -175,7 +175,7 @@ const QRCodeBlock: React.FC = () => {
 };
 
 /** Versão vertical (9:16): marca e título no topo, QR + instrução na base. Tudo estático. */
-const QRV = {x: 80, y: 1476, img: 290, pad: 14, band: 56};
+const QRV = {x: 80, y: 1374, img: 404, pad: 16, band: 62};
 const VerticalBrandPanel: React.FC = () => {
   const dark = useContext(DarkCtx);
   const w = QRV.img + QRV.pad * 2;
@@ -183,14 +183,14 @@ const VerticalBrandPanel: React.FC = () => {
   const cx = QRV.x + w + 56;
   return (
     <>
-      <div style={{position: 'absolute', left: 80, top: 84, display: 'flex', alignItems: 'center', gap: 22}}>
-        <div style={{width: 92, height: 92, borderRadius: '23.5%', overflow: 'hidden', boxShadow: dark ? '0 0 0 2.5px rgba(249,250,253,0.28), 0 8px 18px -8px rgba(0,14,22,0.6)' : '0 4px 10px -6px rgba(28,62,82,0.35)'}}>
+      <div style={{position: 'absolute', left: 80, top: 76, display: 'flex', alignItems: 'center', gap: 26}}>
+        <div style={{width: 118, height: 118, borderRadius: '23.5%', overflow: 'hidden', boxShadow: dark ? '0 0 0 2.5px rgba(249,250,253,0.28), 0 8px 18px -8px rgba(0,14,22,0.6)' : '0 4px 10px -6px rgba(28,62,82,0.35)'}}>
           <Img src={staticFile(ASSETS.logo)} style={{display: 'block', width: '100%', height: '100%'}} />
         </div>
-        <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 60, color: dark ? DK.title : COLOR.petrol, letterSpacing: '-0.025em', lineHeight: 1}}>tneve</span>
+        <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 78, color: dark ? DK.title : COLOR.petrol, letterSpacing: '-0.025em', lineHeight: 1}}>tneve</span>
       </div>
 
-      <div style={{position: 'absolute', left: 74, top: 226, fontFamily: 'Poppins', fontWeight: 600, fontSize: 122, lineHeight: 1.0, letterSpacing: '-0.042em',
+      <div style={{position: 'absolute', left: 74, top: 240, fontFamily: 'Poppins', fontWeight: 600, fontSize: 118, lineHeight: 1.0, letterSpacing: '-0.042em',
         color: dark ? DK.title : COLOR.petrol, whiteSpace: 'nowrap'}}>
         <div>{COPY.headline[0]}</div>
         <div>{COPY.headline[1]}<span style={{color: dark ? DK.pink : COLOR.pinkText, fontWeight: 700}}>{COPY.headline[2]}</span></div>
@@ -203,23 +203,23 @@ const VerticalBrandPanel: React.FC = () => {
       <div style={{position: 'absolute', left: QRV.x, top: QRV.y, width: w, borderRadius: 32, overflow: 'hidden', background: COLOR.white,
         boxShadow: dark ? '0 2px 4px rgba(0,14,22,0.25), 0 22px 44px -22px rgba(0,14,22,0.6)' : '0 1px 2px rgba(28,62,82,0.05), 0 14px 30px -20px rgba(28,62,82,0.28)'}}>
         <div style={{height: QRV.band, background: dark ? COLOR.cyanV : COLOR.petrol, display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontFamily: 'Poppins', fontWeight: 600, fontSize: 28, color: dark ? '#0B3142' : COLOR.white, letterSpacing: '-0.005em'}}>{COPY.cta}</div>
+          fontFamily: 'Poppins', fontWeight: 600, fontSize: 34, color: dark ? '#0B3142' : COLOR.white, letterSpacing: '-0.005em'}}>{COPY.cta}</div>
         <div style={{padding: QRV.pad, background: COLOR.white}}>
           <Img src={staticFile(ASSETS.qrV)} style={{display: 'block', width: QRV.img, height: QRV.img}} />
         </div>
       </div>
 
-      <div style={{position: 'absolute', left: cx, top: QRV.y + QRV.band + 18}}>
+      <div style={{position: 'absolute', left: cx, top: QRV.y + QRV.band + 30}}>
         <div style={{width: 76, height: 76, borderRadius: 38, background: dark ? DK.title : COLOR.cyanV, display: 'flex', alignItems: 'center', justifyContent: 'center',
           boxShadow: dark ? '0 12px 22px -12px rgba(0,14,22,0.6)' : '0 10px 20px -12px rgba(40,188,211,0.75)'}}>
           <Icon name="arrowLeft" size={38} color={dark ? '#0B3142' : COLOR.white} stroke={2.6} />
         </div>
-        <div style={{marginTop: 24, fontFamily: 'Poppins', fontWeight: 500, fontSize: 38, lineHeight: 1.22, color: dark ? DK.title : COLOR.petrol, letterSpacing: '-0.018em', whiteSpace: 'nowrap'}}>
+        <div style={{marginTop: 28, fontFamily: 'Poppins', fontWeight: 500, fontSize: 44, lineHeight: 1.22, color: dark ? DK.title : COLOR.petrol, letterSpacing: '-0.018em', whiteSpace: 'nowrap'}}>
           Aponte a câmera<br />do <span style={{color: dark ? DK.cyanLight : COLOR.cyanText}}>celular.</span>
         </div>
       </div>
 
-      <div style={{position: 'absolute', left: cx, top: bottom - 94, fontFamily: 'Poppins', fontWeight: 500, fontSize: 29, color: dark ? DK.sub : COLOR.petrol, letterSpacing: '-0.01em', lineHeight: 1}}>
+      <div style={{position: 'absolute', left: cx, top: bottom - 104, fontFamily: 'Poppins', fontWeight: 500, fontSize: 33, color: dark ? DK.sub : COLOR.petrol, letterSpacing: '-0.01em', lineHeight: 1}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 40}}>
           <Icon name="globe" size={27} color={dark ? DK.icon : COLOR.muted} stroke={2} />{COPY.site}
         </div>
