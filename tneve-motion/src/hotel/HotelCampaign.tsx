@@ -5,6 +5,35 @@ import {EASE, lerp, pr, sp, SPRING} from '../campaign/motion';
 import {FontGate} from '../components/FontGate';
 import {ASSETS, COLOR, Comp, COPY, FRAME, FRAME_BOX, HOTEL, mixHex2, Scene, SCENES, TOTAL_S} from './config';
 
+// ---------------------------------------------------------------------------
+// Layout: horizontal (TV 16:9, original) e vertical (9:16). A região dinâmica é a mesma
+// composição, reposicionada/escalada a partir da moldura horizontal (s = escala).
+// ---------------------------------------------------------------------------
+type Layout = {W: number; H: number; vertical: boolean; s: number; box: {x: number; y: number; w: number; h: number}; frameD: string;
+  map: (x: number, y: number) => {x: number; y: number}; comp: (c: Comp) => {x: number; y: number}};
+const mkLayout = (vertical: boolean): Layout => {
+  const s = vertical ? 0.92 : 1;
+  const ox = vertical ? 200 : FRAME_BOX.x;
+  const oy = vertical ? 620 : FRAME_BOX.y;
+  const W = vertical ? 1080 : 1920;
+  const map = (x: number, y: number) => ({x: ox + (x - FRAME_BOX.x) * s, y: oy + (y - FRAME_BOX.y) * s});
+  const width = (c: Comp) => (c.kind === 'segment' ? 540 : c.kind === 'ticket' ? 540 : c.kind === 'rings' ? c.size : c.kind === 'speed' ? 260 : c.kind === 'pill' ? 0 : c.kind === 'eq' ? 150 : c.size);
+  return {
+    W, H: vertical ? 1920 : 1080, vertical, s, map,
+    box: {x: ox, y: oy, w: FRAME_BOX.w * s, h: FRAME_BOX.h * s},
+    frameD: roundedPoly(FRAME.map(([x, y, r]) => { const m = map(x, y); return [m.x, m.y, r * s] as [number, number, number]; })),
+    comp: (c) => {
+      if (!vertical) return {x: c.x, y: c.y};
+      const m = map(c.x, c.y);
+      // cards principais ancoram na borda esquerda (transbordam a moldura, como na versão horizontal)
+      const x = c.kind === 'pill' || c.kind === 'ticket' ? Math.max(84, m.x - 22) : Math.min(m.x, W - 44 - width(c));
+      return {x, y: m.y};
+    },
+  };
+};
+const LayoutCtx = createContext<Layout>(null as unknown as Layout);
+
+
 const D = HOTEL.SCENE_S;
 const TR = HOTEL.TRANS_S;
 const N = SCENES.length;
@@ -32,7 +61,6 @@ const roundedPoly = (pts: [number, number, number][], dx = 0, dy = 0) => {
   }
   return d + 'Z';
 };
-const FRAME_D = roundedPoly(FRAME);
 
 /** Pattern autoral (Truchet de quartos de círculo): traços grossos arredondados que formam
  *  trajetos contínuos — lembram ruas e caminhos vistos de cima. Monocromático, em SVG. */
@@ -60,7 +88,7 @@ const Pattern: React.FC<{cx: number; cy: number; r: number; color: string; opaci
   }
   const id = `pat-${seed}`;
   return (
-    <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, opacity}}>
+    <svg width={useContext(LayoutCtx).W} height={useContext(LayoutCtx).H} style={{position: 'absolute', inset: 0, opacity}}>
       <defs><clipPath id={id}><circle cx={cx} cy={cy} r={r} /></clipPath></defs>
       <g clipPath={`url(#${id})`}>
         <path d={paths.join(' ')} transform={`rotate(${rot} ${cx} ${cy})`} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" />
@@ -135,6 +163,63 @@ const QRCodeBlock: React.FC = () => {
 
       {/* rodapé discreto: site e Instagram */}
       <div style={{position: 'absolute', left: cx, top: bottom - 96, fontFamily: 'Poppins', fontWeight: 500, fontSize: 29, color: dark ? DK.sub : COLOR.petrol, letterSpacing: '-0.01em', lineHeight: 1}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 40}}>
+          <Icon name="globe" size={27} color={dark ? DK.icon : COLOR.muted} stroke={2} />{COPY.site}
+        </div>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 40, marginTop: 14}}>
+          <Icon name="instagram" size={27} color={dark ? DK.icon : COLOR.muted} stroke={2} />{COPY.instagram}
+        </div>
+      </div>
+    </>
+  );
+};
+
+/** Versão vertical (9:16): marca e título no topo, QR + instrução na base. Tudo estático. */
+const QRV = {x: 80, y: 1476, img: 290, pad: 14, band: 56};
+const VerticalBrandPanel: React.FC = () => {
+  const dark = useContext(DarkCtx);
+  const w = QRV.img + QRV.pad * 2;
+  const bottom = QRV.y + QRV.band + w;
+  const cx = QRV.x + w + 56;
+  return (
+    <>
+      <div style={{position: 'absolute', left: 80, top: 84, display: 'flex', alignItems: 'center', gap: 22}}>
+        <div style={{width: 92, height: 92, borderRadius: '23.5%', overflow: 'hidden', boxShadow: dark ? '0 0 0 2.5px rgba(249,250,253,0.28), 0 8px 18px -8px rgba(0,14,22,0.6)' : '0 4px 10px -6px rgba(28,62,82,0.35)'}}>
+          <Img src={staticFile(ASSETS.logo)} style={{display: 'block', width: '100%', height: '100%'}} />
+        </div>
+        <span style={{fontFamily: 'Poppins', fontWeight: 600, fontSize: 60, color: dark ? DK.title : COLOR.petrol, letterSpacing: '-0.025em', lineHeight: 1}}>tneve</span>
+      </div>
+
+      <div style={{position: 'absolute', left: 74, top: 226, fontFamily: 'Poppins', fontWeight: 600, fontSize: 122, lineHeight: 1.0, letterSpacing: '-0.042em',
+        color: dark ? DK.title : COLOR.petrol, whiteSpace: 'nowrap'}}>
+        <div>{COPY.headline[0]}</div>
+        <div>{COPY.headline[1]}<span style={{color: dark ? DK.pink : COLOR.pinkText, fontWeight: 700}}>{COPY.headline[2]}</span></div>
+      </div>
+
+      <div style={{position: 'absolute', left: 80, top: 498, width: 760, fontFamily: 'Poppins', fontWeight: 400, fontSize: 38, lineHeight: 1.36, color: dark ? DK.sub : COLOR.ink2, letterSpacing: '-0.012em'}}>
+        Descubra <span style={{fontWeight: 500, color: dark ? DK.strong : COLOR.petrol}}>eventos, lugares e experiências</span> perto de você.
+      </div>
+
+      <div style={{position: 'absolute', left: QRV.x, top: QRV.y, width: w, borderRadius: 32, overflow: 'hidden', background: COLOR.white,
+        boxShadow: dark ? '0 2px 4px rgba(0,14,22,0.25), 0 22px 44px -22px rgba(0,14,22,0.6)' : '0 1px 2px rgba(28,62,82,0.05), 0 14px 30px -20px rgba(28,62,82,0.28)'}}>
+        <div style={{height: QRV.band, background: dark ? COLOR.cyanV : COLOR.petrol, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontFamily: 'Poppins', fontWeight: 600, fontSize: 28, color: dark ? '#0B3142' : COLOR.white, letterSpacing: '-0.005em'}}>{COPY.cta}</div>
+        <div style={{padding: QRV.pad, background: COLOR.white}}>
+          <Img src={staticFile(ASSETS.qrV)} style={{display: 'block', width: QRV.img, height: QRV.img}} />
+        </div>
+      </div>
+
+      <div style={{position: 'absolute', left: cx, top: QRV.y + QRV.band + 18}}>
+        <div style={{width: 76, height: 76, borderRadius: 38, background: dark ? DK.title : COLOR.cyanV, display: 'flex', alignItems: 'center', justifyContent: 'center',
+          boxShadow: dark ? '0 12px 22px -12px rgba(0,14,22,0.6)' : '0 10px 20px -12px rgba(40,188,211,0.75)'}}>
+          <Icon name="arrowLeft" size={38} color={dark ? '#0B3142' : COLOR.white} stroke={2.6} />
+        </div>
+        <div style={{marginTop: 24, fontFamily: 'Poppins', fontWeight: 500, fontSize: 38, lineHeight: 1.22, color: dark ? DK.title : COLOR.petrol, letterSpacing: '-0.018em', whiteSpace: 'nowrap'}}>
+          Aponte a câmera<br />do <span style={{color: dark ? DK.cyanLight : COLOR.cyanText}}>celular.</span>
+        </div>
+      </div>
+
+      <div style={{position: 'absolute', left: cx, top: bottom - 94, fontFamily: 'Poppins', fontWeight: 500, fontSize: 29, color: dark ? DK.sub : COLOR.petrol, letterSpacing: '-0.01em', lineHeight: 1}}>
         <div style={{display: 'flex', alignItems: 'center', gap: 14, height: 40}}>
           <Icon name="globe" size={27} color={dark ? DK.icon : COLOR.muted} stroke={2} />{COPY.site}
         </div>
@@ -256,7 +341,6 @@ const FloatingExperienceCard: React.FC<{c: Comp; sec: number; local: number; k: 
 // ---------------------------------------------------------------------------
 // Região direita — foto + grafismos + componentes
 // ---------------------------------------------------------------------------
-const frameCenter = {x: FRAME_BOX.x + FRAME_BOX.w / 2, y: FRAME_BOX.y + FRAME_BOX.h / 2};
 
 /** Zoom interno 100%→104% em toda a vida da foto (entrada + 6 s), com deriva própria; a moldura não se move. */
 /** Pin oficial do mapa do TNEVE: gota azul-petróleo com ponto branco. */
@@ -305,15 +389,16 @@ const MapPins: React.FC<{pins: [number, number][]; age: number}> = ({pins, age})
 
 /** Zoom interno 100%→104% em toda a vida da foto (entrada + 6 s), com deriva própria; a moldura não se move. */
 const Photo: React.FC<{s: Scene; age: number; clip?: string; dim?: number; opacity?: number}> = ({s, age, clip, dim = 0, opacity = 1}) => {
+  const {box: FB, s: k0} = useContext(LayoutCtx);
   const life = Math.min(1, Math.max(0, age / (D + TR)));
   const k = life * life * (3 - 2 * life) * 0.35 + life * 0.65; // quase linear, sem trancos nas pontas
   const z = (s.zoom ?? 1) * (1 + 0.04 * k);
-  const [dx, dy] = s.drift ?? [0, 0];
+  const [dx, dy] = (s.drift ?? [0, 0]).map((v) => v * k0);
   return (
-    <div style={{position: 'absolute', left: FRAME_BOX.x, top: FRAME_BOX.y, width: FRAME_BOX.w, height: FRAME_BOX.h, overflow: 'hidden', clipPath: clip, opacity}}>
+    <div style={{position: 'absolute', left: FB.x, top: FB.y, width: FB.w, height: FB.h, overflow: 'hidden', clipPath: clip, opacity}}>
       <div style={{position: 'absolute', inset: 0, transform: `translate(${dx * k}px, ${dy * k}px) scale(${z})`, transformOrigin: s.focus}}>
         <Img src={staticFile(s.photo)} style={{width: '100%', height: '100%', objectFit: 'cover', objectPosition: s.focus, filter: s.filter, display: 'block'}} />
-        {s.pins ? <MapPins pins={s.pins} age={age} /> : null}
+        {s.pins ? <MapPins pins={s.pins.map(([x, y]) => [x * k0, y * k0] as [number, number])} age={age} /> : null}
       </div>
       {dim > 0 ? <div style={{position: 'absolute', inset: 0, background: `rgba(16,30,40,${dim})`}} /> : null}
     </div>
@@ -338,7 +423,11 @@ const floatXY = (phi: number, seed: number, amp: number) => ({
   y: amp * (0.6 * Math.cos(phi * 6 + seed * 2.3) + 0.4 * Math.sin(phi * 9 + seed * 0.7)),
 });
 
-export const HotelCampaign: React.FC<{dark?: boolean}> = ({dark = false}) => {
+export const HotelCampaign: React.FC<{dark?: boolean; vertical?: boolean}> = ({dark = false, vertical = false}) => {
+  const L = React.useMemo(() => mkLayout(vertical), [vertical]);
+  const {box: FB, s: S, map: M} = L;
+  const frameCenter = {x: FB.x + FB.w / 2, y: FB.y + FB.h / 2};
+  const AR = vertical ? M(1010, 840) : M(1004, 906); // anel de acento
   const SH = dark ? '0,14,22' : '28,62,82';
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -356,9 +445,10 @@ export const HotelCampaign: React.FC<{dark?: boolean}> = ({dark = false}) => {
   const swell = Math.sin(Math.PI * colE);
 
   // ---- transição: blob orgânico + dissolução suave nas bordas (feather) + leve "respiro" da foto antiga
-  const ox = cur.origin.x - FRAME_BOX.x;
-  const oy = cur.origin.y - FRAME_BOX.y;
-  const R = trE * 1450;
+  const O = M(cur.origin.x, cur.origin.y);
+  const ox = O.x - FB.x;
+  const oy = O.y - FB.y;
+  const R = trE * 1450 * S;
   const blob = blobPath(ox, oy, R, slot * 1.3 + trE * 1.2);
   const newOpacity = Math.min(1, 0.35 + tr * 1.6);
 
@@ -369,6 +459,7 @@ export const HotelCampaign: React.FC<{dark?: boolean}> = ({dark = false}) => {
 
   return (
     <FontGate>
+      <LayoutCtx.Provider value={L}>
       <DarkCtx.Provider value={dark}>
       <AbsoluteFill style={{background: dark ? DK.bg : COLOR.bg}}>
         {dark ? (
@@ -376,24 +467,25 @@ export const HotelCampaign: React.FC<{dark?: boolean}> = ({dark = false}) => {
         ) : null}
         {/* ===== plano de fundo (formas de apoio; se movem pouco) ===== */}
         <div style={{position: 'absolute', inset: 0, transform: `translate(${fP.x}px, ${fP.y}px)`}}>
-          <Pattern cx={1840} cy={470} r={290} color={col('pattern')} opacity={dark ? 0.62 : 0.42} seed={11} rot={3 * Math.sin(phi * 3) + 6 * swell} />
+          <Pattern cx={M(1840, 470).x} cy={M(1840, 470).y} r={290 * S} color={col('pattern')} opacity={dark ? 0.62 : 0.42} seed={11} rot={3 * Math.sin(phi * 3) + 6 * swell} />
         </div>
         {(() => {
-          const L = 1000 - 190 + fA.x;
-          const Tp = 214 - 190 + fA.y;
+          const C = vertical ? M(985, 318) : M(1000, 214);
+          const Lx = C.x - 190 * S + fA.x;
+          const Tp = C.y - 190 * S + fA.y;
           const spread = colE * 1900;
           return (
-            <div style={{position: 'absolute', left: L, top: Tp, width: 380, height: 380, borderRadius: '50%', overflow: 'hidden', background: prev.a,
+            <div style={{position: 'absolute', left: Lx, top: Tp, width: 380 * S, height: 380 * S, borderRadius: '50%', overflow: 'hidden', background: prev.a,
               transform: `scale(${1 + 0.04 * swell})`}}>
-              <div style={{position: 'absolute', inset: 0, background: cur.a, clipPath: colE < 1 ? `circle(${spread}px at ${cur.origin.x - L}px ${cur.origin.y - Tp}px)` : undefined}} />
+              <div style={{position: 'absolute', inset: 0, background: cur.a, clipPath: colE < 1 ? `circle(${spread}px at ${O.x - Lx}px ${O.y - Tp}px)` : undefined}} />
             </div>
           );
         })()}
-        <div style={{position: 'absolute', left: 1770 - 220 + fB.x, top: 950 - 180 + fB.y, width: 440, height: 360, borderRadius: 160, overflow: 'hidden', background: prev.b,
+        <div style={{position: 'absolute', left: M(1770, 950).x - 220 * S + fB.x, top: M(1770, 950).y - 180 * S + fB.y, width: 440 * S, height: 360 * S, borderRadius: 160 * S, overflow: 'hidden', background: prev.b,
           transform: `rotate(${-14 + 2.5 * Math.sin(phi * 2) + 4 * swell}deg)`}}>
           <div style={{position: 'absolute', inset: 0, background: cur.b,
-            clipPath: colE < 1 ? `circle(${colE * 1900}px at ${cur.origin.x - (1770 - 220 + fB.x)}px ${cur.origin.y - (950 - 180 + fB.y)}px)` : undefined}} />
-          <svg width={440} height={360} style={{position: 'absolute', inset: 0}}>
+            clipPath: colE < 1 ? `circle(${colE * 1900}px at ${O.x - (M(1770, 950).x - 220 * S + fB.x)}px ${O.y - (M(1770, 950).y - 180 * S + fB.y)}px)` : undefined}} />
+          <svg width={440} height={360} style={{position: 'absolute', inset: 0, transformOrigin: '0 0', transform: `scale(${S})`}}>
             <g fill="none" stroke={mixHex2(cur.b, COLOR.petrol, 0.16)} strokeWidth={9} strokeLinecap="round" opacity={0.55}
               transform={`translate(${-30 * Math.sin(phi * 4)} 0) rotate(${5 * Math.sin(phi)} 220 180)`}>
               {[0, 1, 2, 3, 4, 5].map((k) => (
@@ -405,18 +497,18 @@ export const HotelCampaign: React.FC<{dark?: boolean}> = ({dark = false}) => {
 
         {/* ===== foto principal: moldura imóvel, sombra leve ===== */}
         <div style={{position: 'absolute', inset: 0, filter: dark ? 'drop-shadow(0 24px 34px rgba(0,14,22,0.45)) drop-shadow(0 2px 4px rgba(0,14,22,0.2))' : 'drop-shadow(0 18px 26px rgba(28,62,82,0.16)) drop-shadow(0 2px 4px rgba(28,62,82,0.06))'}}>
-          <div style={{position: 'absolute', inset: 0, clipPath: `path('${FRAME_D}')`}}>
+          <div style={{position: 'absolute', inset: 0, clipPath: `path('${L.frameD}')`}}>
             {tr < 1 ? <Photo s={prev} age={D + local} dim={0.06 * trE} /> : null}
             {tr < 1 ? (
               <>
                 {/* halo cromático da próxima cena precede a foto */}
-                <svg width={FRAME_BOX.w} height={FRAME_BOX.h} style={{position: 'absolute', left: FRAME_BOX.x, top: FRAME_BOX.y}}>
+                <svg width={FB.w} height={FB.h} style={{position: 'absolute', left: FB.x, top: FB.y}}>
                   <defs><filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22" /></filter></defs>
                   <path d={blobPath(ox, oy, R * 1.12 + 40, slot * 1.3 + trE * 1.2 + 0.4)} fill={cur.a} opacity={0.55 * (1 - trE) * Math.min(1, tr * 6)} filter="url(#soft)" />
                 </svg>
                 <div style={{position: 'absolute', inset: 0, WebkitMaskImage: `url("data:image/svg+xml;utf8,${encodeURIComponent(
-                  `<svg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'><defs><filter id='f' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='26'/></filter></defs><path transform='translate(${FRAME_BOX.x} ${FRAME_BOX.y})' d='${blob}' fill='white' filter='url(%23f)'/></svg>`,
-                ).replace(/%2523/g, '%23')}")`, WebkitMaskSize: '1920px 1080px', WebkitMaskRepeat: 'no-repeat'}}>
+                  `<svg xmlns='http://www.w3.org/2000/svg' width='${L.W}' height='${L.H}'><defs><filter id='f' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='26'/></filter></defs><path transform='translate(${FB.x} ${FB.y})' d='${blob}' fill='white' filter='url(%23f)'/></svg>`,
+                ).replace(/%2523/g, '%23')}")`, WebkitMaskSize: `${L.W}px ${L.H}px`, WebkitMaskRepeat: 'no-repeat'}}>
                   <Photo s={cur} age={local} opacity={newOpacity} />
                 </div>
               </>
@@ -425,13 +517,14 @@ export const HotelCampaign: React.FC<{dark?: boolean}> = ({dark = false}) => {
         </div>
 
         {/* anel de acento (plano intermediário) */}
-        <svg width={1920} height={1080} style={{position: 'absolute', inset: 0, transform: `translate(${fA.x * 0.6}px, ${fA.y * 0.6}px)`}}>
-          <circle cx={1004} cy={906} r={176} fill="none" stroke={col('b')} strokeWidth={9} strokeLinecap="round" pathLength={1}
-            strokeDasharray={`${0.3 + 0.04 * Math.sin(phi * 2)} 1`} transform={`rotate(${96 + 10 * Math.sin(phi * 3) + 20 * swell} 1004 906)`} />
+                <svg width={L.W} height={L.H} style={{position: 'absolute', inset: 0, transform: `translate(${fA.x * 0.6}px, ${fA.y * 0.6}px)`}}>
+          <circle cx={AR.x} cy={AR.y} r={176 * S} fill="none" stroke={col('b')} strokeWidth={9} strokeLinecap="round" pathLength={1}
+            strokeDasharray={`${0.3 + 0.04 * Math.sin(phi * 2)} 1`} transform={`rotate(${96 + 10 * Math.sin(phi * 3) + 20 * swell} ${AR.x} ${AR.y})`} />
         </svg>
 
         {/* ===== componentes 2.5D: emergem da foto, flutuam, com sombra de contato ===== */}
-        {cur.comps.map((c, k) => {
+        {cur.comps.map((c0, k) => {
+          const c = {...c0, ...L.comp(c0)} as Comp;
           const start = slot * D + TR * 0.55 + k * 0.18;
           const e = sp(frame, fps, start, SPRING.soft);
           if (e <= 0) return null;
@@ -464,9 +557,10 @@ export const HotelCampaign: React.FC<{dark?: boolean}> = ({dark = false}) => {
         })}
 
         {/* ===== região esquerda: fixa durante todo o loop ===== */}
-        <FixedBrandPanel />
+        {vertical ? <VerticalBrandPanel /> : <FixedBrandPanel />}
       </AbsoluteFill>
       </DarkCtx.Provider>
+      </LayoutCtx.Provider>
     </FontGate>
   );
 };

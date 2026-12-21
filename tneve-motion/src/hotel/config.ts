@@ -36,6 +36,7 @@ export const COPY = {
 export const ASSETS = {
   logo: 'brand/tneve-app-icon-azul.png', // ícone oficial (fornecido)
   qr: 'hotel/qr.png', // QR oficial fornecido → https://tneve.com.br (decodificado e conferido)
+  qrV: 'hotel/qr-v2.png', // novo QR oficial (versão vertical) — arquivo fornecido, sem alteração de geometria
 };
 
 // ---------------------------------------------------------------------------
